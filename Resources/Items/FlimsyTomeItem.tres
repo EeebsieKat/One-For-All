@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PassiveItem" format=3 uid="uid://buk1a6mvuavh1"]
+
+[ext_resource type="Texture2D" uid="uid://c4pks5q35ad4v" path="res://Assets/Sprites/FlimsyTomeItem.png" id="1_o07be"]
+[ext_resource type="Script" uid="uid://dotee2ts8musy" path="res://Scripts/Stats.cs" id="2_88xvf"]
+[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="3_4soua"]
+
+[sub_resource type="Resource" id="Resource_glx4g"]
+script = ExtResource("2_88xvf")
+Description = "+10% XP Gain"
+MaxHealth = 0.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.1
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_miouo"]
+script = ExtResource("2_88xvf")
+Description = "+20% XP Gain"
+MaxHealth = 0.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.2
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_o3h8g"]
+script = ExtResource("2_88xvf")
+Description = "+5% XP Gain"
+MaxHealth = 0.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.05
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[resource]
+script = ExtResource("3_4soua")
+Upgrades = Array[ExtResource("2_88xvf")]([SubResource("Resource_glx4g"), SubResource("Resource_miouo"), SubResource("Resource_o3h8g")])
+Title = "Flimsy Tome"
+Icon = ExtResource("1_o07be")
+MaxLevel = 15
+metadata/_custom_type_script = "uid://bppt0021upqa1"

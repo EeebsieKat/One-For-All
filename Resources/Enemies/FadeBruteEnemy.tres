@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://cdedqfm4se0h0"]
+
+[ext_resource type="Resource" uid="uid://crsuj844p0po7" path="res://Resources/Items/XPGemBlue.tres" id="1_hxt4l"]
+[ext_resource type="PackedScene" uid="uid://8s4adshc5v7f" path="res://Assets/FadeBrute.glb" id="2_hxt4l"]
+[ext_resource type="Resource" uid="uid://cihn2euswa2td" path="res://Resources/Items/Gold.tres" id="2_pxato"]
+[ext_resource type="Script" uid="uid://cos838gj8pb12" path="res://Scripts/EnemyType.cs" id="3_1jydd"]
+[ext_resource type="Resource" uid="uid://d2pi5s47e6v3c" path="res://Resources/Items/XPGem.tres" id="4_r064d"]
+
+[resource]
+script = ExtResource("3_1jydd")
+Title = "Fade"
+ModelScene = ExtResource("2_hxt4l")
+Health = 30.0
+Damage = 4.0
+Drops = Array[Object]([ExtResource("1_hxt4l"), ExtResource("2_pxato"), ExtResource("4_r064d")])
+metadata/_custom_type_script = "uid://cos838gj8pb12"

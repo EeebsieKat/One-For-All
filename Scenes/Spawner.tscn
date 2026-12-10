@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://8fi100qwd2dp"]
+
+[ext_resource type="Script" uid="uid://b1nl2etwsp2uq" path="res://Scripts/Spawner.cs" id="1_ohbek"]
+[ext_resource type="PackedScene" uid="uid://cely60hve1mr3" path="res://Scenes/Enemy.tscn" id="2_i7cfr"]
+
+[node name="Spawner" type="Node3D" unique_id=1573336677]
+script = ExtResource("1_ohbek")
+EnemyScene = ExtResource("2_i7cfr")
+Distance = 30.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=431964269]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=14152296]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -42.0
+offset_top = 60.0
+offset_bottom = 100.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+
+[node name="Minute" type="Label" parent="UI/HBoxContainer" unique_id=651019834]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Label2" type="Label" parent="UI/HBoxContainer" unique_id=917089891]
+texture_filter = 1
+layout_mode = 2
+text = ":"
+
+[node name="Second" type="Label" parent="UI/HBoxContainer" unique_id=772797067]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "00"
+
+[node name="Timer" type="Timer" parent="." unique_id=1066881755]
+autostart = true
+
+[node name="Pattern" type="Timer" parent="." unique_id=1186775259]
+wait_time = 10.0
+autostart = true
+
+[node name="Elite" type="Timer" parent="." unique_id=1358892707]
+wait_time = 22.0
+autostart = true
+
+[node name="Boss" type="Timer" parent="." unique_id=1561533789]
+wait_time = 300.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Pattern" to="." method="_on_pattern_timeout"]
+[connection signal="timeout" from="Elite" to="." method="_on_elite_timeout"]
+[connection signal="timeout" from="Boss" to="." method="_on_boss_timeout"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://do2wq7mg8cn87"]
+
+[ext_resource type="Texture2D" uid="uid://bwdx8untjq6f7" path="res://Assets/World/Grass1.png" id="1_do3bv"]
+
+[node name="Grass1" type="Node3D" unique_id=648629066]
+
+[node name="Grass" type="Sprite3D" parent="." unique_id=275814137]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.16, 0)
+texture_filter = 0
+texture = ExtResource("1_do3bv")
+
+[node name="Grass2" type="Sprite3D" parent="." unique_id=1217623787]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0, 0.16, 0)
+texture_filter = 0
+texture = ExtResource("1_do3bv")

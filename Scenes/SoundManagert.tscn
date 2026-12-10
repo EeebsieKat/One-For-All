@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dl0h5limjuerb"]
+
+[ext_resource type="Script" uid="uid://bge6blsw87hhx" path="res://Scripts/SoundManagert.cs" id="1_mi12m"]
+
+[node name="SoundManagert" type="Node3D" unique_id=200991391]
+script = ExtResource("1_mi12m")

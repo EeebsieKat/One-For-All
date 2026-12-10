@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://8bflpmnv27a4"]
+
+[ext_resource type="Shader" uid="uid://dd7xn6ghlgxra" path="res://Shaders/Enemy.gdshader" id="1_28yc3"]
+[ext_resource type="Shader" uid="uid://hbjsmdor4cfy" path="res://Scenes/Rainbow.gdshader" id="1_qcci1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ms7j"]
+render_priority = 1
+shader = ExtResource("1_qcci1")
+shader_parameter/outline_thickness = 0.05
+shader_parameter/center_offset = Vector3(0, 1, 0)
+shader_parameter/rainbow_speed = 2.0
+shader_parameter/rainbow_frequency = 1.5
+shader_parameter/saturation = 0.85
+shader_parameter/brightness = 1.0
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_1ms7j")
+shader = ExtResource("1_28yc3")

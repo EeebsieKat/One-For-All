@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cely60hve1mr3"]
+
+[ext_resource type="Script" uid="uid://e1iw4kjl5ge6" path="res://Scripts/Enemy.cs" id="1_wovta"]
+[ext_resource type="AudioStream" uid="uid://dmvudveqs51nb" path="res://Assets/Sounds/hit.mp3" id="2_wovta"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0lkn8"]
+height = 1.0
+radius = 0.4
+
+[node name="Enemy" type="CharacterBody3D" unique_id=2047395519 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 11
+script = ExtResource("1_wovta")
+DefaultHitSound = ExtResource("2_wovta")
+WalkAnimationName = "run"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=721559982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_0lkn8")

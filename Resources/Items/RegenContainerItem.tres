@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="PassiveItem" format=3 uid="uid://6h1pjrmsnlng"]
+
+[ext_resource type="Texture2D" uid="uid://cnppjxh2iaia3" path="res://Assets/Sprites/RegenContainerItem.png" id="1_eonq7"]
+[ext_resource type="Script" uid="uid://dotee2ts8musy" path="res://Scripts/Stats.cs" id="2_0kngi"]
+[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="3_mifeo"]
+
+[sub_resource type="Resource" id="Resource_glx4g"]
+script = ExtResource("2_0kngi")
+Description = "+0.2 Health Recovery"
+MaxHealth = 0.0
+Recovery = 0.2
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_miouo"]
+script = ExtResource("2_0kngi")
+Description = "+0.4 Health Recovery"
+MaxHealth = 0.0
+Recovery = 0.4
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_o3h8g"]
+script = ExtResource("2_0kngi")
+Description = "+0.1 Health Recovery"
+MaxHealth = 0.0
+Recovery = 0.1
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[resource]
+script = ExtResource("3_mifeo")
+Upgrades = Array[ExtResource("2_0kngi")]([SubResource("Resource_glx4g"), SubResource("Resource_miouo"), SubResource("Resource_o3h8g")])
+Title = "Regen Container"
+Icon = ExtResource("1_eonq7")
+MaxLevel = 15
+metadata/_custom_type_script = "uid://bppt0021upqa1"

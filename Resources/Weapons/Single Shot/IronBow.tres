@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SingleShot" format=3 uid="uid://dxegfn31dkj8e"]
+
+[ext_resource type="Resource" uid="uid://b7a4crx2pf32d" path="res://Resources/Weapons/Single Shot/GoldBow.tres" id="1_7t2yl"]
+[ext_resource type="Texture2D" uid="uid://fdfru4n8f4wp" path="res://Assets/Sprites/IronBow.png" id="2_ueomf"]
+[ext_resource type="Resource" uid="uid://ce5ppqb0phlcp" path="res://Resources/Items/HermesWingsItem.tres" id="3_s11ew"]
+[ext_resource type="PackedScene" uid="uid://bic25etgm33n0" path="res://Scenes/Weapons/IronBow.tscn" id="4_pj0h3"]
+[ext_resource type="PackedScene" uid="uid://le3egcw2kbsx" path="res://Scenes/Projectile.tscn" id="5_23ged"]
+[ext_resource type="AudioStream" uid="uid://dl6x2hu1f30y6" path="res://Assets/Sounds/bowshot.mp3" id="6_xkxqs"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="7_t61cd"]
+[ext_resource type="Script" uid="uid://xdhkc1fk1whr" path="res://Scripts/ProjectileUpgrade.cs" id="8_t7iru"]
+[ext_resource type="Script" uid="uid://7f83usw0sv8c" path="res://Scripts/SingleShot.cs" id="9_d5ynw"]
+
+[sub_resource type="Resource" id="Resource_ksbbd"]
+script = ExtResource("8_t7iru")
+Damage = 1.0
+Description = "+1 Damage"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_ksh6s"]
+script = ExtResource("8_t7iru")
+Cooldown = -0.2
+Description = "-0.2s Cooldown"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_2evvl"]
+script = ExtResource("8_t7iru")
+Speed = 5.0
+Description = "+5 Speed"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_iy425"]
+script = ExtResource("8_t7iru")
+Damage = 5.0
+Cooldown = 0.5
+Description = "+5 Damage
++0.5 Cooldown"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_glx4g"]
+script = ExtResource("8_t7iru")
+Speed = 10.0
+Damage = -1.0
+Description = "+10 Speed
+-1 Damage"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[resource]
+script = ExtResource("9_d5ynw")
+Model = ExtResource("4_pj0h3")
+Damage = 5.0
+Cooldown = 0.75
+Speed = 30.0
+ProjectileNode = ExtResource("5_23ged")
+Upgrades = Array[ExtResource("7_t61cd")]([SubResource("Resource_ksbbd"), SubResource("Resource_ksh6s"), SubResource("Resource_2evvl"), SubResource("Resource_iy425"), SubResource("Resource_glx4g")])
+ItemNeeded = ExtResource("3_s11ew")
+Evolution = ExtResource("1_7t2yl")
+Sound = ExtResource("6_xkxqs")
+Title = "Iron Bow"
+Icon = ExtResource("2_ueomf")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://7f83usw0sv8c"

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://de7gyausc3upb"]
+
+[ext_resource type="Script" uid="uid://b547ltutinmyh" path="res://Scripts/Pickups.cs" id="1_5dt12"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jqta2"]
+
+[node name="Pickups" type="Area3D" unique_id=518755895 groups=["Pickups"]]
+collision_layer = 4
+script = ExtResource("1_5dt12")
+
+[node name="Model" type="Node3D" parent="." unique_id=2047049640]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=245514767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_jqta2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

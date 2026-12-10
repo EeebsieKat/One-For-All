@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="Shotgun" format=3 uid="uid://c5dmks17o5la1"]
+
+[ext_resource type="Texture2D" uid="uid://bcpcyosc41pr4" path="res://Assets/Sprites/mp3.png" id="1_dh1d3"]
+[ext_resource type="Resource" uid="uid://dnon8gekp8fbq" path="res://Resources/Weapons/Shotgun/Revolver.tres" id="1_wy1ru"]
+[ext_resource type="PackedScene" uid="uid://cdvpbg8byelyo" path="res://Assets/World/mp3.glb" id="2_dh1d3"]
+[ext_resource type="Resource" uid="uid://6h1pjrmsnlng" path="res://Resources/Items/RegenContainerItem.tres" id="3_cqrm5"]
+[ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_lx34c"]
+[ext_resource type="AudioStream" uid="uid://dluiedynnu1br" path="res://Assets/Sounds/shot.mp3" id="4_mxw3w"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_t0460"]
+[ext_resource type="Script" uid="uid://dk17e4heq7x0a" path="res://Scripts/ShotgunUpgrade.cs" id="6_wo4ws"]
+[ext_resource type="Script" uid="uid://dnd85tow1oj88" path="res://Scripts/Shotgun.cs" id="7_v7dln"]
+
+[sub_resource type="Resource" id="Resource_4v654"]
+script = ExtResource("6_wo4ws")
+Speed = 25.0
+Description = "+25 Speed"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_leul7"]
+script = ExtResource("6_wo4ws")
+PelletCount = 2
+Description = "+2 Bullets"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_wp4mh"]
+script = ExtResource("6_wo4ws")
+ConeSpreadDeg = -10.0
+Description = "-10 Spread"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_y0yaw"]
+script = ExtResource("6_wo4ws")
+Damage = 3.0
+Description = "+3 Damage"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_yl3ua"]
+script = ExtResource("6_wo4ws")
+Cooldown = -0.1
+Description = "-0.1 Cooldown"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[resource]
+script = ExtResource("7_v7dln")
+PelletCount = 10
+ConeSpreadDeg = 20.0
+SpeedJitterPercent = 0.1
+Model = ExtResource("2_dh1d3")
+Damage = 8.0
+Cooldown = 0.75
+Speed = 100.0
+ProjectileNode = ExtResource("3_lx34c")
+Upgrades = Array[ExtResource("5_t0460")]([SubResource("Resource_4v654"), SubResource("Resource_leul7"), SubResource("Resource_wp4mh"), SubResource("Resource_y0yaw"), SubResource("Resource_yl3ua")])
+ItemNeeded = ExtResource("3_cqrm5")
+Evolution = ExtResource("1_wy1ru")
+Sound = ExtResource("4_mxw3w")
+Title = "MP3"
+Icon = ExtResource("1_dh1d3")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://dnd85tow1oj88"

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b2d0vpfmkr04l"]
+
+[ext_resource type="Script" uid="uid://br082eftt6q6a" path="res://Scripts/Projectile.cs" id="1_dqt1p"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jqta2"]
+
+[sub_resource type="Gradient" id="Gradient_y0kec"]
+offsets = PackedFloat32Array(0, 0.54891306, 1)
+colors = PackedColorArray(0.7987204, 0, 0.030922564, 1, 0.9242193, 0.27082658, 0, 1, 0.96293825, 0.6301644, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bw38v"]
+gradient = SubResource("Gradient_y0kec")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0tri7"]
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.2, 0.3)
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 0.99999774
+radial_accel_max = 4.9999976
+scale_min = 0.19999999
+color_ramp = SubResource("GradientTexture1D_bw38v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xw2j"]
+albedo_color = Color(0.8645428, 0.27359155, 0, 1)
+emission_enabled = true
+emission = Color(0.8627451, 0.27450982, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ds7j7"]
+material = SubResource("StandardMaterial3D_0xw2j")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="MagicArrow" type="Area3D" unique_id=1535522637]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_dqt1p")
+Spin = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2128645289]
+shape = SubResource("SphereShape3D_jqta2")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=683321517]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=618386695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033333324, -0.06666677)
+amount = 100
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_0tri7")
+draw_pass_1 = SubResource("BoxMesh_ds7j7")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_screen_exited"]

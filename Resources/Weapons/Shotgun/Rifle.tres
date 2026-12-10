@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="Shotgun" format=3 uid="uid://dayfhfe01s7pf"]
+
+[ext_resource type="Texture2D" uid="uid://bjc0thpf113vu" path="res://Assets/Sprites/rifle.png" id="1_rlkct"]
+[ext_resource type="Resource" uid="uid://c5dmks17o5la1" path="res://Resources/Weapons/Shotgun/Mp3.tres" id="1_s8kqm"]
+[ext_resource type="PackedScene" uid="uid://v5kwvy6vnsu6" path="res://Assets/World/woodRifle.glb" id="2_eea41"]
+[ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_b1ejj"]
+[ext_resource type="Resource" uid="uid://6h1pjrmsnlng" path="res://Resources/Items/RegenContainerItem.tres" id="3_sasbk"]
+[ext_resource type="AudioStream" uid="uid://dluiedynnu1br" path="res://Assets/Sounds/shot.mp3" id="4_cqtgp"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_vuim1"]
+[ext_resource type="Script" uid="uid://dk17e4heq7x0a" path="res://Scripts/ShotgunUpgrade.cs" id="6_vt460"]
+[ext_resource type="Script" uid="uid://dnd85tow1oj88" path="res://Scripts/Shotgun.cs" id="7_bycmu"]
+
+[sub_resource type="Resource" id="Resource_4v654"]
+script = ExtResource("6_vt460")
+Speed = 25.0
+Description = "+25 Speed"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_leul7"]
+script = ExtResource("6_vt460")
+PelletCount = 2
+Description = "+2 Bullets"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_wp4mh"]
+script = ExtResource("6_vt460")
+ConeSpreadDeg = -10.0
+Description = "-10 Spread"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_y0yaw"]
+script = ExtResource("6_vt460")
+Damage = 3.0
+Description = "+3 Damage"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[sub_resource type="Resource" id="Resource_yl3ua"]
+script = ExtResource("6_vt460")
+Cooldown = -0.1
+Description = "-0.1 Cooldown"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
+[resource]
+script = ExtResource("7_bycmu")
+Model = ExtResource("2_eea41")
+Damage = 5.0
+Cooldown = 1.0
+Speed = 75.0
+ProjectileNode = ExtResource("3_b1ejj")
+Upgrades = Array[ExtResource("5_vuim1")]([SubResource("Resource_4v654"), SubResource("Resource_leul7"), SubResource("Resource_wp4mh"), SubResource("Resource_y0yaw"), SubResource("Resource_yl3ua")])
+ItemNeeded = ExtResource("3_sasbk")
+Evolution = ExtResource("1_s8kqm")
+Sound = ExtResource("4_cqtgp")
+Title = "Flintlock Rifle"
+Icon = ExtResource("1_rlkct")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://dnd85tow1oj88"

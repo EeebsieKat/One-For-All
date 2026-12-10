@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dsqewxoeimkuj"]
+
+[ext_resource type="Script" uid="uid://cvb63mkak11xw" path="res://Scripts/GameCam.cs" id="1_o5k54"]
+
+[node name="GameCam" type="Node3D" unique_id=2117252767]
+script = ExtResource("1_o5k54")
+
+[node name="CameraPitch" type="Node3D" parent="." unique_id=851833200]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPitch" unique_id=2094638676]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPitch/SpringArm3D" unique_id=1342950190]

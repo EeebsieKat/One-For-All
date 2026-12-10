@@ -1,0 +1,585 @@
+[gd_scene format=3 uid="uid://dt26v3b848wap"]
+
+[ext_resource type="Script" uid="uid://bi4q6o1350lco" path="res://Scripts/Player.cs" id="1_kyqiw"]
+[ext_resource type="PackedScene" uid="uid://c8thahv3r610m" path="res://Assets/PlayerCharacter.glb" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://w5tbrbi68t8d" path="res://Assets/Sprites/XpGem.png" id="2_glx4g"]
+[ext_resource type="PackedScene" uid="uid://bjf5yef7ps1kr" path="res://Scenes/Slot.tscn" id="2_gntrk"]
+[ext_resource type="AudioStream" uid="uid://braisay2adio7" path="res://Assets/Sounds/dash.mp3" id="2_rxg2u"]
+[ext_resource type="Texture2D" uid="uid://d052tcmf8kagx" path="res://Assets/Sprites/XPBarOutline.png" id="4_bhhdu"]
+[ext_resource type="PackedScene" uid="uid://pvwrqoso1ruk" path="res://Scenes/PassiveSlot.tscn" id="4_miouo"]
+[ext_resource type="Texture2D" uid="uid://b3b08c0bxviaw" path="res://Assets/Sprites/XPBarFill.png" id="5_megsn"]
+[ext_resource type="Resource" uid="uid://b60rla1bady4r" path="res://Resources/Items/MagnetItem.tres" id="5_o3h8g"]
+[ext_resource type="Texture2D" uid="uid://diq1xoyovvwot" path="res://Assets/Sprites/HealthBarOutline.png" id="6_yoq75"]
+[ext_resource type="Resource" uid="uid://ce5ppqb0phlcp" path="res://Resources/Items/HermesWingsItem.tres" id="7_5v66d"]
+[ext_resource type="Texture2D" uid="uid://2qsau37kk86" path="res://Assets/Sprites/HealthBarFill.png" id="7_ksbbd"]
+[ext_resource type="Texture2D" uid="uid://bnwwbh6ol1abq" path="res://Assets/Sprites/DashBarOutline.png" id="8_yoq75"]
+[ext_resource type="Texture2D" uid="uid://cktjtqfsp6xty" path="res://Assets/Sprites/DashBarFill.png" id="9_ksbbd"]
+[ext_resource type="Script" uid="uid://bvmmnyqw1ipoy" path="res://Scripts/Options.cs" id="10_ksbbd"]
+[ext_resource type="Texture2D" uid="uid://bgotsnu32lcgp" path="res://Assets/Sprites/OptionsButtonBig.png" id="14_1e7my"]
+[ext_resource type="Texture2D" uid="uid://dglf3mvob8qpv" path="res://Assets/World/RPG Chests.png" id="15_arntx"]
+[ext_resource type="Script" uid="uid://dmap3aw81vpv2" path="res://Scripts/Chest.cs" id="15_lslt6"]
+[ext_resource type="Shader" uid="uid://cvekoui2c4gfm" path="res://Shaders/Outline.gdshader" id="16_ulo2v"]
+[ext_resource type="AudioStream" uid="uid://dssqkbd78lecb" path="res://Assets/Sounds/chest.mp3" id="17_m0x7a"]
+[ext_resource type="Script" uid="uid://6c6500smtj6m" path="res://Scripts/Weapon.cs" id="19_opqna"]
+[ext_resource type="Resource" uid="uid://b2hy43wsl26nd" path="res://Resources/Weapons/Triple Shot/Scythe.tres" id="20_00okb"]
+[ext_resource type="Resource" uid="uid://cp0fqsqgem084" path="res://Resources/Weapons/Single Shot/StoneBow.tres" id="23_vmcrb"]
+[ext_resource type="Resource" uid="uid://dayfhfe01s7pf" path="res://Resources/Weapons/Shotgun/Rifle.tres" id="25_8p516"]
+[ext_resource type="Resource" uid="uid://c7f7t64h2tfi" path="res://Resources/Weapons/Turret/GatlingSentry.tres" id="30_o2sks"]
+[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="31_3rw25"]
+[ext_resource type="Resource" uid="uid://bnatwedq3n7gg" path="res://Resources/Items/TelescopeItem.tres" id="32_u4y2r"]
+[ext_resource type="Resource" uid="uid://ce1qy5dujqptm" path="res://Resources/Items/SentinelsArmorItem.tres" id="33_tbv6f"]
+[ext_resource type="Resource" uid="uid://6h1pjrmsnlng" path="res://Resources/Items/RegenContainerItem.tres" id="34_vp15a"]
+[ext_resource type="Resource" uid="uid://cr7xgqe10ljbn" path="res://Resources/Items/MightFeatherItem.tres" id="35_fayk8"]
+[ext_resource type="Resource" uid="uid://4myxwqru106j" path="res://Resources/Items/HealthContainerItem.tres" id="36_ddly5"]
+[ext_resource type="Resource" uid="uid://buk1a6mvuavh1" path="res://Resources/Items/FlimsyTomeItem.tres" id="37_omi2y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lslt6"]
+font_size = 32
+font_color = Color(0.98568493, 0.71219826, 3.85046e-07, 1)
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ulo2v"]
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_glx4g"]
+offsets = PackedFloat32Array(0, 0.6793478, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_glx4g"]
+gradient = SubResource("Gradient_glx4g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jqta2"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(576, 1, 1)
+angle_min = -270.0
+angle_max = 270.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.099999994
+scale_max = 0.19999999
+color_ramp = SubResource("GradientTexture1D_glx4g")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jqta2"]
+font_size = 64
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lslt6"]
+shader = ExtResource("16_ulo2v")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arntx"]
+atlas = ExtResource("15_arntx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lslt6"]
+atlas = ExtResource("15_arntx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulo2v"]
+atlas = ExtResource("15_arntx")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1iu4k"]
+atlas = ExtResource("15_arntx")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0x7a"]
+atlas = ExtResource("15_arntx")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1e7my"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arntx")
+}],
+"loop": 1,
+"name": &"idle_boss_chest",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lslt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulo2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1iu4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0x7a")
+}],
+"loop": 0,
+"name": &"open_boss_chest",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jqta2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_opqna"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_00okb"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6hr71"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_jqta2"]
+min_space = 0.0
+blend_point_0/node = SubResource("AnimationNodeAnimation_opqna")
+blend_point_0/pos = 0.5
+blend_point_0/name = &"walk"
+blend_point_1/node = SubResource("AnimationNodeAnimation_00okb")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"run"
+blend_point_2/node = SubResource("AnimationNodeAnimation_6hr71")
+blend_point_2/pos = 0.0
+blend_point_2/name = &"idle"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jqta2"]
+height = 0.95
+radius = 0.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kyqiw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bhhdu"]
+radius = 3.0
+
+[node name="Player" type="CharacterBody3D" unique_id=1469930856]
+collision_mask = 9
+script = ExtResource("1_kyqiw")
+MovementSpeed = 4.67
+DashSound = ExtResource("2_rxg2u")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2008714150]
+
+[node name="Gold" type="Label" parent="UI" unique_id=565952173]
+unique_name_in_owner = true
+z_index = 1
+offset_left = 120.0
+offset_top = 66.0
+offset_right = 209.0
+offset_bottom = 98.0
+text = "GOLD: 0"
+label_settings = SubResource("LabelSettings_lslt6")
+
+[node name="Weapons" type="HBoxContainer" parent="UI" unique_id=696441279]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -154.0
+offset_right = 258.0
+offset_bottom = -74.0
+grow_vertical = 0
+scale = Vector2(2, 2)
+theme_override_constants/separation = -4
+
+[node name="Slot" parent="UI/Weapons" unique_id=2123004381 instance=ExtResource("2_gntrk")]
+layout_mode = 2
+
+[node name="Slot2" parent="UI/Weapons" unique_id=1098307089 instance=ExtResource("2_gntrk")]
+layout_mode = 2
+
+[node name="Slot3" parent="UI/Weapons" unique_id=1239433722 instance=ExtResource("2_gntrk")]
+layout_mode = 2
+
+[node name="PassiveSlot" type="HBoxContainer" parent="UI" unique_id=555421635]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -488.0
+offset_top = -156.0
+offset_right = -240.0
+offset_bottom = -76.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2, 2)
+theme_override_constants/separation = -4
+
+[node name="PassiveSlot" parent="UI/PassiveSlot" unique_id=472920221 instance=ExtResource("4_miouo")]
+layout_mode = 2
+
+[node name="PassiveSlot2" parent="UI/PassiveSlot" unique_id=1589240827 instance=ExtResource("4_miouo")]
+layout_mode = 2
+
+[node name="PassiveSlot3" parent="UI/PassiveSlot" unique_id=902334421 instance=ExtResource("4_miouo")]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="UI" unique_id=1542104402]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 46.0
+offset_bottom = 46.0
+scale = Vector2(6, 6)
+
+[node name="HP" type="TextureProgressBar" parent="UI/Control" unique_id=1362215396]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 16.0
+value = 100.0
+texture_over = ExtResource("6_yoq75")
+texture_progress = ExtResource("7_ksbbd")
+
+[node name="DASH" type="TextureProgressBar" parent="UI/Control" unique_id=1041299239]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 16.0
+max_value = 10.0
+texture_over = ExtResource("8_yoq75")
+texture_progress = ExtResource("9_ksbbd")
+
+[node name="XP" type="TextureProgressBar" parent="UI/Control" unique_id=1252097688]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 16.0
+max_value = 10.0
+texture_over = ExtResource("4_bhhdu")
+texture_progress = ExtResource("5_megsn")
+
+[node name="Level" type="Label" parent="UI/Control/XP" unique_id=325018059]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1.5
+offset_top = 5.5000005
+offset_right = 41.5
+offset_bottom = 21.5
+scale = Vector2(0.2, 0.2)
+text = "Lv. 1"
+label_settings = SubResource("LabelSettings_ulo2v")
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=2097185042]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.2627451)
+
+[node name="OptionsParticles" type="GPUParticles2D" parent="UI" unique_id=1550943290]
+process_mode = 3
+visible = false
+position = Vector2(576, 0)
+amount = 80
+texture = ExtResource("2_glx4g")
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_jqta2")
+
+[node name="OptionsTitle" type="Label" parent="UI" unique_id=398615954]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -142.0
+offset_top = 16.0
+offset_right = 142.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "LEVEL UP!"
+label_settings = SubResource("LabelSettings_jqta2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="HBoxContainer" parent="UI" unique_id=71677885 node_paths=PackedStringArray("_weapons", "_passiveSlots", "Particles", "OptionsTitle", "Dimmer", "UI")]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -120.0
+offset_right = -180.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+script = ExtResource("10_ksbbd")
+_weapons = NodePath("../Weapons")
+_passiveSlots = NodePath("../PassiveSlot")
+Particles = NodePath("../OptionsParticles")
+OptionsTitle = NodePath("../OptionsTitle")
+Dimmer = NodePath("../ColorRect")
+UI = NodePath("../Control")
+
+[node name="Chest" type="NinePatchRect" parent="UI" unique_id=983969650]
+process_mode = 3
+z_index = 20
+custom_minimum_size = Vector2(576, 326)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_1e7my")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+script = ExtResource("15_lslt6")
+OpenSound = ExtResource("17_m0x7a")
+NewItemChance = 0.1
+UnlockableWeapons = Array[ExtResource("19_opqna")]([ExtResource("20_00okb"), ExtResource("23_vmcrb"), ExtResource("25_8p516"), ExtResource("30_o2sks")])
+UnlockablePassives = Array[ExtResource("31_3rw25")]([ExtResource("32_u4y2r"), ExtResource("33_tbv6f"), ExtResource("34_vp15a"), ExtResource("35_fayk8"), ExtResource("5_o3h8g"), ExtResource("7_5v66d"), ExtResource("36_ddly5"), ExtResource("37_omi2y")])
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/Chest" unique_id=1706634889]
+material = SubResource("ShaderMaterial_lslt6")
+position = Vector2(288, 222)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_1e7my")
+animation = &"idle_boss_chest"
+autoplay = "idle_boss_chest"
+
+[node name="Open" type="Button" parent="UI/Chest" unique_id=1980714781]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = 103.0
+offset_right = 2.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jqta2")
+text = "OPEN"
+
+[node name="Close" type="Button" parent="UI/Chest" unique_id=222938901]
+visible = false
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = 103.0
+offset_right = 2.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(0.7918718, 0, 0.10805567, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jqta2")
+text = "CLOSE"
+
+[node name="Rewards" type="Control" parent="UI/Chest" unique_id=1371443904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RewardsSlot0" type="Control" parent="UI/Chest/Rewards" unique_id=95215029]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 0
+offset_left = -210.0
+offset_top = 52.0
+offset_right = -170.0
+offset_bottom = 92.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/Chest/Rewards/RewardsSlot0" unique_id=2140487347]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardsSlot1" type="Control" parent="UI/Chest/Rewards" unique_id=1132893779]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 0
+offset_left = 186.0
+offset_top = 52.0
+offset_right = 226.0
+offset_bottom = 92.0
+
+[node name="TextureRect2" type="TextureRect" parent="UI/Chest/Rewards/RewardsSlot1" unique_id=834882796]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardsSlot2" type="Control" parent="UI/Chest/Rewards" unique_id=1339008690]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 0
+offset_left = -162.0
+offset_top = -60.0
+offset_right = -122.0
+offset_bottom = -20.0
+
+[node name="TextureRect3" type="TextureRect" parent="UI/Chest/Rewards/RewardsSlot2" unique_id=1152059571]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardsSlot3" type="Control" parent="UI/Chest/Rewards" unique_id=689856580]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 0
+offset_left = 138.0
+offset_top = -60.0
+offset_right = 178.0
+offset_bottom = -20.0
+
+[node name="TextureRect4" type="TextureRect" parent="UI/Chest/Rewards/RewardsSlot3" unique_id=848839643]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardsSlot4" type="Control" parent="UI/Chest/Rewards" unique_id=21166555]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -88.0
+offset_right = 28.0
+offset_bottom = -48.0
+
+[node name="TextureRect5" type="TextureRect" parent="UI/Chest/Rewards/RewardsSlot4" unique_id=211171882]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerModel" parent="." unique_id=105510572 instance=ExtResource("1_rpqav")]
+transform = Transform3D(-1.1999999, 0, 1.0490733e-07, 0, 1.1999999, 0, -1.0490733e-07, 0, -1.1999999, 0, 0, 0)
+
+[node name="Skeleton3D" parent="PlayerModel/ROOT" parent_id_path=PackedInt32Array(105510572, 1698553126) index="0" unique_id=1061923956]
+bones/1/position = Vector3(0, 0.25038695, 0)
+bones/1/rotation = Quaternion(0, 0.019139646, 0, 0.9998169)
+bones/4/rotation = Quaternion(0.17634659, -0.18468638, 0.07555791, 0.96388996)
+bones/5/rotation = Quaternion(-0.16831052, 0.06755084, -0.03243884, 0.98288167)
+bones/8/position = Vector3(0.0625, -0.0028054423, 0.029710377)
+bones/8/rotation = Quaternion(-0.00285287, -0.06534091, 0.043525793, 0.9969092)
+bones/9/position = Vector3(-0.0625, 0.029632172, -0.03673019)
+bones/9/rotation = Quaternion(-0.06609197, 0.11000731, -0.014661759, 0.99162257)
+
+[node name="AnimationTree" type="AnimationTree" parent="PlayerModel" unique_id=1996133278]
+tree_root = SubResource("AnimationNodeBlendSpace1D_jqta2")
+anim_player = NodePath("../AnimationPlayer")
+parameters/blend_position = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1980773410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_jqta2")
+
+[node name="SelfDamage" type="Area3D" parent="." unique_id=1362279086]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape3D" parent="SelfDamage" unique_id=777576352]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("CapsuleShape3D_kyqiw")
+
+[node name="Timer" type="Timer" parent="." unique_id=1842806976]
+autostart = true
+
+[node name="Magnet" type="Area3D" parent="." unique_id=70663332]
+collision_mask = 4
+
+[node name="Magnet" type="CollisionShape3D" parent="Magnet" unique_id=1511825367]
+unique_name_in_owner = true
+shape = SubResource("SphereShape3D_bhhdu")
+
+[connection signal="pressed" from="UI/Chest/Open" to="UI/Chest" method="_on_open_pressed"]
+[connection signal="pressed" from="UI/Chest/Close" to="UI/Chest" method="_on_close_pressed"]
+[connection signal="body_entered" from="SelfDamage" to="." method="_on_self_damage_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Magnet" to="." method="_on_magnet_area_entered"]
+
+[editable path="PlayerModel"]

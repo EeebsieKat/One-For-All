@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Circular" format=3 uid="uid://r65jyesxxmsu"]
+
+[ext_resource type="Texture2D" uid="uid://rbw53o8qqlt0" path="res://Assets/Sprites/GoldSword.png" id="1_6olk4"]
+[ext_resource type="PackedScene" uid="uid://bfb5fy1wefa05" path="res://Scenes/Weapons/GoldSword.tscn" id="2_uxoom"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="3_6olk4"]
+[ext_resource type="Script" uid="uid://bd7q50k18br7k" path="res://Scripts/Circular.cs" id="4_tri3t"]
+[ext_resource type="Script" uid="uid://bnr4o46i2ua3i" path="res://Scripts/CircularUpgrade.cs" id="4_uxoom"]
+
+[sub_resource type="Resource" id="Resource_6olk4"]
+script = ExtResource("4_uxoom")
+Amount = 1
+Description = "+1 Blade"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_tri3t"]
+script = ExtResource("4_uxoom")
+AngularSpeed = 50.0
+Description = "+50 Speed"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_m42s2"]
+script = ExtResource("4_uxoom")
+Damage = 3.0
+Description = "+3 Damage"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_ke3y7"]
+script = ExtResource("4_uxoom")
+Radius = 1.0
+Description = "+1 Radius"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_fkv1o"]
+script = ExtResource("4_uxoom")
+Amount = 2
+Description = "+2 Blades"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[resource]
+script = ExtResource("4_tri3t")
+AngularSpeed = 360.0
+Radius = 5.0
+Amount = 7
+OrbiterSpinSpeed = 540.0
+Damage = 7.0
+ProjectileNode = ExtResource("2_uxoom")
+Upgrades = Array[ExtResource("3_6olk4")]([SubResource("Resource_6olk4"), SubResource("Resource_tri3t"), SubResource("Resource_m42s2"), SubResource("Resource_ke3y7"), SubResource("Resource_fkv1o")])
+Title = "Gold Sword"
+Icon = ExtResource("1_6olk4")
+MaxLevel = 0
+metadata/_custom_type_script = "uid://bd7q50k18br7k"

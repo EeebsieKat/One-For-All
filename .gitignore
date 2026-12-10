@@ -1,0 +1,26 @@
+# Godot 4+ cache and generated files
+.godot/
+*.translation
+
+# C# / .NET build outputs and NuGet/IDE artifacts
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.userprefs
+*.csproj.user
+*.pidb
+*.suo
+*.cache
+*.orig
+mono_crash.*.json
+
+# Exported builds (adjust path if you output builds elsewhere)
+/build/
+/exports/
+GameExports/
+
+# OS-generated files
+.DS_Store
+Thumbs.db

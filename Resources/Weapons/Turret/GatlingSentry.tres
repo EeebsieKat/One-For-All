@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="TurretWeapon" format=3 uid="uid://c7f7t64h2tfi"]
+
+[ext_resource type="Resource" uid="uid://bwjt6h4363e6x" path="res://Resources/Weapons/Turret/LaserSentry.tres" id="1_ksy1e"]
+[ext_resource type="Texture2D" uid="uid://d3b4743ar5eon" path="res://Assets/Sprites/gatlingsentry.png" id="1_l8nbj"]
+[ext_resource type="PackedScene" uid="uid://bcdikvf8nholr" path="res://Assets/World/gatlingsentry.glb" id="2_5dkth"]
+[ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_dalix"]
+[ext_resource type="Resource" uid="uid://cr7xgqe10ljbn" path="res://Resources/Items/MightFeatherItem.tres" id="3_jv5qh"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_jv5qh"]
+[ext_resource type="AudioStream" uid="uid://c1cbsv4yw6kpo" path="res://Assets/Sounds/pickup.mp3" id="5_ksy1e"]
+[ext_resource type="Script" uid="uid://dv8p50emdbkh4" path="res://Scripts/TurretWeapon.cs" id="6_10si0"]
+[ext_resource type="Script" uid="uid://b21f4w5b2h2nl" path="res://Scripts/TurretUpgrade.cs" id="8_10si0"]
+
+[sub_resource type="Resource" id="Resource_l8nbj"]
+script = ExtResource("8_10si0")
+MaxTurrets = 1
+Description = "+1 Max
+Turrets"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_5dkth"]
+script = ExtResource("8_10si0")
+TurretLifetime = 3.0
+Description = "+3 Turret
+Lifetime"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_dalix"]
+script = ExtResource("8_10si0")
+Damage = 5.0
+Description = "+5 Turret
+Damage"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_ksy1e"]
+script = ExtResource("8_10si0")
+Cooldown = -0.2
+Description = "-0.2 Turret
+Cooldown"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_jv5qh"]
+script = ExtResource("8_10si0")
+FireInterval = -0.2
+Description = "-0.2 Turret Fire
+Interval"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[resource]
+script = ExtResource("6_10si0")
+MaxTurrets = 5
+TurretLifetime = 60.0
+TurretModel = ExtResource("2_5dkth")
+Damage = 5.0
+Cooldown = 2.0
+Speed = 50.0
+ProjectileNode = ExtResource("3_dalix")
+Upgrades = Array[ExtResource("5_jv5qh")]([SubResource("Resource_l8nbj"), SubResource("Resource_5dkth"), SubResource("Resource_dalix"), SubResource("Resource_ksy1e"), SubResource("Resource_jv5qh")])
+ItemNeeded = ExtResource("3_jv5qh")
+Evolution = ExtResource("1_ksy1e")
+Sound = ExtResource("5_ksy1e")
+Title = "Gatling Sentry"
+Icon = ExtResource("1_l8nbj")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://dv8p50emdbkh4"

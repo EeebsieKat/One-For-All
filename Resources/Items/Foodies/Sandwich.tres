@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HealthPickup" format=3 uid="uid://ex7ftaudjoka"]
+
+[ext_resource type="PackedScene" uid="uid://dray0hi7yr1yq" path="res://Assets/Sandwich.glb" id="1_n0fjs"]
+[ext_resource type="AudioStream" uid="uid://c1cbsv4yw6kpo" path="res://Assets/Sounds/pickup.mp3" id="2_05o7a"]
+[ext_resource type="Script" uid="uid://b7vm2bi4qqbw7" path="res://Scripts/HealthPickup.cs" id="2_ge42b"]
+
+[resource]
+script = ExtResource("2_ge42b")
+Amount = 10.0
+Title = "Sandwich"
+Model = ExtResource("1_n0fjs")
+GlowColor = Color(0.742206, 0.38175756, 0, 1)
+GlowEnergy = 1.0
+Description = "Yummy Sammich"
+Sound = ExtResource("2_05o7a")
+metadata/_custom_type_script = "uid://b7vm2bi4qqbw7"

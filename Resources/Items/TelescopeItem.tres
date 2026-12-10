@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PassiveItem" format=3 uid="uid://bnatwedq3n7gg"]
+
+[ext_resource type="Texture2D" uid="uid://b80lewdnv1puj" path="res://Assets/Sprites/Telescope.png" id="1_af0qm"]
+[ext_resource type="Script" uid="uid://dotee2ts8musy" path="res://Scripts/Stats.cs" id="2_k3ycs"]
+[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="3_cdg5l"]
+
+[sub_resource type="Resource" id="Resource_glx4g"]
+script = ExtResource("2_k3ycs")
+Description = "+0.2 Range"
+MaxHealth = 0.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.2
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_miouo"]
+script = ExtResource("2_k3ycs")
+Description = "+0.4 Range"
+MaxHealth = 0.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.4
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_o3h8g"]
+script = ExtResource("2_k3ycs")
+Description = "+0.1 Range"
+MaxHealth = 0.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.1
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[resource]
+script = ExtResource("3_cdg5l")
+Upgrades = Array[ExtResource("2_k3ycs")]([SubResource("Resource_glx4g"), SubResource("Resource_miouo"), SubResource("Resource_o3h8g")])
+Title = "Telescope"
+Icon = ExtResource("1_af0qm")
+MaxLevel = 15
+metadata/_custom_type_script = "uid://bppt0021upqa1"

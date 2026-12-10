@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ScatterItem" format=3 uid="uid://evjebtiawl6u"]
+
+[ext_resource type="PackedScene" uid="uid://do2wq7mg8cn87" path="res://Scenes/World/Grass1.tscn" id="1_d5h12"]
+[ext_resource type="Script" uid="uid://dj01c7lhqd4lu" path="res://Scripts/ScatterItem.cs" id="1_ms1uk"]
+
+[resource]
+script = ExtResource("1_ms1uk")
+Scene = ExtResource("1_d5h12")
+Weight = 0.5
+MinScale = 4.0
+MaxScale = 8.0
+metadata/_custom_type_script = "uid://dj01c7lhqd4lu"

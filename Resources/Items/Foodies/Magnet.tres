@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Vaccuum" format=3 uid="uid://dudm50fuf4bp8"]
+
+[ext_resource type="PackedScene" uid="uid://buljsnasm3uf8" path="res://Assets/Magnet.glb" id="1_k53dh"]
+[ext_resource type="AudioStream" uid="uid://c1cbsv4yw6kpo" path="res://Assets/Sounds/pickup.mp3" id="2_1pi5u"]
+[ext_resource type="Script" uid="uid://xr4tnq6fjp5c" path="res://Scripts/Vaccuum.cs" id="2_033ic"]
+
+[resource]
+script = ExtResource("2_033ic")
+Title = "Item Magnet"
+Model = ExtResource("1_k53dh")
+GlowColor = Color(0.99999005, 0.33945137, 0.33631796, 1)
+Description = "Magnet ;-;"
+Sound = ExtResource("2_1pi5u")
+metadata/_custom_type_script = "uid://xr4tnq6fjp5c"

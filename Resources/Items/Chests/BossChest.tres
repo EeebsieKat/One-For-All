@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChestResource" format=3 uid="uid://c4hgoxdl21dsk"]
+
+[ext_resource type="PackedScene" uid="uid://dd6rto1njxjo6" path="res://Assets/World/BossChest.glb" id="1_m8nee"]
+[ext_resource type="Script" uid="uid://cbfk77owu7c10" path="res://Scripts/ChestResource.cs" id="2_ce7gh"]
+
+[resource]
+script = ExtResource("2_ce7gh")
+Title = "Boss Chest"
+Model = ExtResource("1_m8nee")
+GlowColor = Color(0.9999997, 0.6577072, 0.15710545, 1)
+GlowEnergy = 0.8
+metadata/_custom_type_script = "uid://cbfk77owu7c10"

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://pvwrqoso1ruk"]
+
+[ext_resource type="Script" uid="uid://1kmaryg03h66" path="res://Scripts/PassiveSlot.cs" id="1_bx08d"]
+[ext_resource type="Texture2D" uid="uid://cauj108b8hr8i" path="res://Assets/Sprites/ItemSlotUnselected.png" id="1_p1dtk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jqta2"]
+
+[node name="PassiveSlot" type="PanelContainer" unique_id=472920221]
+custom_minimum_size = Vector2(80, 80)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jqta2")
+script = ExtResource("1_bx08d")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=109757431]
+clip_children = 2
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_p1dtk")
+
+[node name="IconSlot" type="TextureRect" parent="." unique_id=422565525]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5

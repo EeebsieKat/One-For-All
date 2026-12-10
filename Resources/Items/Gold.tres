@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gold" format=3 uid="uid://cihn2euswa2td"]
+
+[ext_resource type="PackedScene" uid="uid://dg1g1ce3e5to4" path="res://Assets/Coins.glb" id="1_j6ib4"]
+[ext_resource type="Texture2D" uid="uid://bu3ai7axlorxh" path="res://Assets/Sprites/Gold.png" id="1_tt7fe"]
+[ext_resource type="Script" uid="uid://bmeabbd5f61ep" path="res://Scripts/Gold.cs" id="2_ep75r"]
+[ext_resource type="AudioStream" uid="uid://c1cbsv4yw6kpo" path="res://Assets/Sounds/pickup.mp3" id="2_tt7fe"]
+
+[resource]
+script = ExtResource("2_ep75r")
+Icon = ExtResource("1_tt7fe")
+Title = "Gold"
+Model = ExtResource("1_j6ib4")
+GlowEnergy = 3.0
+Description = "GOOOLD!!"
+Sound = ExtResource("2_tt7fe")
+metadata/_custom_type_script = "uid://bmeabbd5f61ep"

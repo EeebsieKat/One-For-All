@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bfb5fy1wefa05"]
+
+[ext_resource type="Script" uid="uid://br082eftt6q6a" path="res://Scripts/Projectile.cs" id="1_ag72p"]
+[ext_resource type="PackedScene" uid="uid://ba23ortu8vmdc" path="res://Assets/GoldSword.glb" id="2_4lk48"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4lk48"]
+height = 3.1
+
+[sub_resource type="Gradient" id="Gradient_a83lp"]
+offsets = PackedFloat32Array(0, 0.54891306, 1)
+colors = PackedColorArray(0.7987204, 0, 0.030922564, 1, 0.9242193, 0.27082658, 0, 1, 0.96293825, 0.6301644, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4lk48"]
+gradient = SubResource("Gradient_a83lp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jqta2"]
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.2, 1)
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 0.99999774
+radial_accel_max = 4.9999976
+scale_min = 0.19999999
+color_ramp = SubResource("GradientTexture1D_4lk48")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0gao2"]
+albedo_color = Color(0.8645428, 0.27359155, 0, 1)
+emission_enabled = true
+emission = Color(0.8627451, 0.27450982, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_2bck7"]
+material = SubResource("StandardMaterial3D_0gao2")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="GoldSword" type="Area3D" unique_id=1762393946]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ag72p")
+DestroyOnHit = false
+Spin = true
+SpinSpeed = 540.0
+
+[node name="GoldSword" parent="." unique_id=832376462 instance=ExtResource("2_4lk48")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.6, 0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=985510880]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.3, -0.2249999)
+shape = SubResource("CapsuleShape3D_4lk48")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1765398108]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1989821930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.8)
+amount = 100
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_jqta2")
+draw_pass_1 = SubResource("BoxMesh_2bck7")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

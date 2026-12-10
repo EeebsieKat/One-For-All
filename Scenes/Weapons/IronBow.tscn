@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bic25etgm33n0"]
+
+[ext_resource type="PackedScene" uid="uid://dvbdd4v54ra01" path="res://Assets/IronBow.glb" id="1_83nvl"]
+
+[node name="IronBow" type="Node3D" unique_id=282809840]
+
+[node name="IronBow" parent="." unique_id=1982532886 instance=ExtResource("1_83nvl")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.2, 0.2, 0)

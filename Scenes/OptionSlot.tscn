@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://h1gbyln0cbkv"]
+
+[ext_resource type="Texture2D" uid="uid://dj0tonmru3nqk" path="res://Assets/Sprites/IronBowUI.png" id="1_kfhpn"]
+[ext_resource type="Script" uid="uid://473nacn4w845" path="res://Scripts/OptionSlot.cs" id="1_wla67"]
+[ext_resource type="Texture2D" uid="uid://bgotsnu32lcgp" path="res://Assets/Sprites/OptionsButtonBig.png" id="2_kfhpn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jqta2"]
+
+[node name="OptionSlot" type="Button" unique_id=1127015387]
+custom_minimum_size = Vector2(128, 256)
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jqta2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("1_wla67")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1252445356]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("1_kfhpn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=723651836]
+custom_minimum_size = Vector2(128, 20)
+layout_mode = 0
+offset_top = 96.0
+offset_right = 128.0
+offset_bottom = 116.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="." unique_id=1246528382]
+custom_minimum_size = Vector2(128, 140)
+layout_mode = 0
+offset_top = 116.0
+offset_right = 128.0
+offset_bottom = 136.0
+horizontal_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=925174746]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 352.0
+scale = Vector2(0.727, 0.727)
+texture = ExtResource("2_kfhpn")
+region_rect = Rect2(0, 0, 128, 128)
+patch_margin_left = 88
+patch_margin_top = 88
+patch_margin_right = 88
+patch_margin_bottom = 88
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Death" format=3 uid="uid://bxbibrjp38tto"]
+
+[ext_resource type="PackedScene" uid="uid://doghpqh2nn0c5" path="res://Assets/Death.glb" id="1_bsk6u"]
+[ext_resource type="AudioStream" uid="uid://c8230ntkprbpa" path="res://Assets/Sounds/death.mp3" id="2_jr38s"]
+[ext_resource type="Script" uid="uid://cjy5bgilcbnfm" path="res://Scripts/Death.cs" id="2_tfywj"]
+
+[resource]
+script = ExtResource("2_tfywj")
+Title = "Death"
+Model = ExtResource("1_bsk6u")
+GlowColor = Color(1, 1, 1, 1)
+Description = "IT WILL KEEL!!"
+Sound = ExtResource("2_jr38s")
+metadata/_custom_type_script = "uid://cjy5bgilcbnfm"

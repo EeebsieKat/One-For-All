@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="XpGem" format=3 uid="uid://d2pi5s47e6v3c"]
+
+[ext_resource type="PackedScene" uid="uid://dctojxtvwplje" path="res://Assets/XpGem.glb" id="1_jc5a8"]
+[ext_resource type="AudioStream" uid="uid://c1cbsv4yw6kpo" path="res://Assets/Sounds/pickup.mp3" id="2_0asni"]
+[ext_resource type="Script" uid="uid://c7eul8suvtv4k" path="res://Scripts/XpGem.cs" id="2_ko5i8"]
+
+[resource]
+script = ExtResource("2_ko5i8")
+Xp = 1.0
+Title = "XP Gem"
+Model = ExtResource("1_jc5a8")
+GlowColor = Color(2.117753e-06, 0.8840149, 0.3444461, 1)
+Description = "Gives XP"
+Sound = ExtResource("2_0asni")
+metadata/_custom_type_script = "uid://c7eul8suvtv4k"

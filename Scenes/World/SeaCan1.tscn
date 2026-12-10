@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3y8nt5625dus"]
+
+[ext_resource type="PackedScene" uid="uid://kc1tqq5281xo" path="res://Assets/World/SeaCan1.glb" id="1_rvvj8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jqta2"]
+size = Vector3(3, 3, 6)
+
+[node name="SeaCan1" unique_id=328616292 instance=ExtResource("1_rvvj8")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=983484585]
+collision_layer = 8
+collision_mask = 19
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=227073547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_jqta2")

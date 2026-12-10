@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="PassiveItem" format=3 uid="uid://4myxwqru106j"]
+
+[ext_resource type="Texture2D" uid="uid://q75oivdwpdui" path="res://Assets/Sprites/HeartContainerItem.png" id="1_t4611"]
+[ext_resource type="Script" uid="uid://dotee2ts8musy" path="res://Scripts/Stats.cs" id="2_0inek"]
+[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="3_7x68w"]
+
+[sub_resource type="Resource" id="Resource_glx4g"]
+script = ExtResource("2_0inek")
+Description = "+10 Max Health"
+MaxHealth = 10.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_miouo"]
+script = ExtResource("2_0inek")
+Description = "+20 Max Health"
+MaxHealth = 20.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[sub_resource type="Resource" id="Resource_o3h8g"]
+script = ExtResource("2_0inek")
+Description = "+5 Max Health"
+MaxHealth = 5.0
+Might = 5.0
+Area = 5.0
+Magnet = 5.0
+Growth = 5.0
+metadata/_custom_type_script = "uid://dotee2ts8musy"
+
+[resource]
+script = ExtResource("3_7x68w")
+Upgrades = Array[ExtResource("2_0inek")]([SubResource("Resource_glx4g"), SubResource("Resource_miouo"), SubResource("Resource_o3h8g")])
+Title = "Heart Container"
+Icon = ExtResource("1_t4611")
+MaxLevel = 15
+metadata/_custom_type_script = "uid://bppt0021upqa1"

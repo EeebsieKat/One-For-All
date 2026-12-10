@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="TriShot" format=3 uid="uid://b2hy43wsl26nd"]
+
+[ext_resource type="Resource" uid="uid://b1lwluhgu0pvl" path="res://Resources/Weapons/Triple Shot/DarkScythe.tres" id="1_8whkb"]
+[ext_resource type="Texture2D" uid="uid://dobjwy6s1fjlb" path="res://Assets/Sprites/Scythe.png" id="1_lclhk"]
+[ext_resource type="PackedScene" uid="uid://w14odtj2t1ey" path="res://Assets/Scythe.glb" id="2_rcfku"]
+[ext_resource type="Resource" uid="uid://bnatwedq3n7gg" path="res://Resources/Items/TelescopeItem.tres" id="3_5xhdi"]
+[ext_resource type="PackedScene" uid="uid://b2d0vpfmkr04l" path="res://Scenes/Weapons/MagicArrow.tscn" id="3_cwee7"]
+[ext_resource type="AudioStream" uid="uid://dl6x2hu1f30y6" path="res://Assets/Sounds/bowshot.mp3" id="4_8whkb"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_5xhdi"]
+[ext_resource type="Script" uid="uid://dhraimuelx1ns" path="res://Scripts/TriShot.cs" id="6_1i43k"]
+[ext_resource type="Script" uid="uid://c7tks4565j64" path="res://Scripts/TriShotUpgrade.cs" id="6_rcfku"]
+
+[sub_resource type="Resource" id="Resource_sbk5d"]
+script = ExtResource("6_rcfku")
+Speed = 25.0
+Description = "+25 Speed"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_tg0qr"]
+script = ExtResource("6_rcfku")
+SpreadAngleDeg = -5.0
+Description = "-5 Spread"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_udv2i"]
+script = ExtResource("6_rcfku")
+SpreadAngleDeg = 5.0
+Description = "+5 Spread"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_4u40q"]
+script = ExtResource("6_rcfku")
+Damage = 3.0
+Description = "+3 Damage"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_p7eiq"]
+script = ExtResource("6_rcfku")
+Cooldown = -0.2
+Description = "-0.2 Cooldown"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[resource]
+script = ExtResource("6_1i43k")
+Model = ExtResource("2_rcfku")
+Damage = 5.0
+Cooldown = 1.25
+Speed = 50.0
+ProjectileNode = ExtResource("3_cwee7")
+Upgrades = Array[ExtResource("5_5xhdi")]([SubResource("Resource_sbk5d"), SubResource("Resource_tg0qr"), SubResource("Resource_udv2i"), SubResource("Resource_4u40q"), SubResource("Resource_p7eiq")])
+ItemNeeded = ExtResource("3_5xhdi")
+Evolution = ExtResource("1_8whkb")
+Sound = ExtResource("4_8whkb")
+Title = "Scythe"
+Icon = ExtResource("1_lclhk")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://dhraimuelx1ns"

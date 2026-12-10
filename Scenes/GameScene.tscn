@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://bsexxtjgab7gv"]
+
+[ext_resource type="Script" uid="uid://5cdov30tgefh" path="res://Scenes/GameScene.cs" id="1_7rq2r"]
+[ext_resource type="Script" uid="uid://38tn0kdp38t5" path="res://Scripts/DayNightCycle.cs" id="1_f43ej"]
+[ext_resource type="AudioStream" uid="uid://cv5hlkkhmi0lc" path="res://Assets/Sounds/thunder.mp3" id="2_7rq2r"]
+[ext_resource type="Script" uid="uid://6c6500smtj6m" path="res://Scripts/Weapon.cs" id="2_ry528"]
+[ext_resource type="PackedScene" uid="uid://8fi100qwd2dp" path="res://Scenes/Spawner.tscn" id="3_124qp"]
+[ext_resource type="Resource" uid="uid://dayfhfe01s7pf" path="res://Resources/Weapons/Shotgun/Rifle.tres" id="3_gipt1"]
+[ext_resource type="Resource" uid="uid://cp0fqsqgem084" path="res://Resources/Weapons/Single Shot/StoneBow.tres" id="4_pgw7i"]
+[ext_resource type="Resource" uid="uid://b6aj336qojufo" path="res://Resources/Enemies/FadeEnemy.tres" id="4_qolck"]
+[ext_resource type="Resource" uid="uid://mfbqeppjrntg" path="res://Resources/Enemies/MimicEnemy.tres" id="5_ry528"]
+[ext_resource type="Resource" uid="uid://b2hy43wsl26nd" path="res://Resources/Weapons/Triple Shot/Scythe.tres" id="5_v7xhk"]
+[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="6_v7xhk"]
+[ext_resource type="Resource" uid="uid://cdedqfm4se0h0" path="res://Resources/Enemies/FadeBruteEnemy.tres" id="6_yhlfj"]
+[ext_resource type="PackedScene" uid="uid://dt26v3b848wap" path="res://Scenes/Player.tscn" id="7_gipt1"]
+[ext_resource type="Resource" uid="uid://ce5ppqb0phlcp" path="res://Resources/Items/HermesWingsItem.tres" id="7_wukv0"]
+[ext_resource type="PackedScene" uid="uid://dsqewxoeimkuj" path="res://Scenes/GameCam.tscn" id="8_pgw7i"]
+[ext_resource type="Material" uid="uid://ccaf2tsksc3pe" path="res://Resources/Dirt.tres" id="9_v7xhk"]
+[ext_resource type="Script" uid="uid://xxm06867mfhx" path="res://Scripts/Scatter.cs" id="10_wukv0"]
+[ext_resource type="Script" uid="uid://dj01c7lhqd4lu" path="res://Scripts/ScatterItem.cs" id="11_hgvmy"]
+[ext_resource type="Resource" uid="uid://evjebtiawl6u" path="res://Resources/ScatterItems/Grass1.tres" id="12_ebcm8"]
+[ext_resource type="Resource" uid="uid://crli3enpydr0w" path="res://Resources/ScatterItems/SeaCan1.tres" id="13_4v654"]
+[ext_resource type="PackedScene" uid="uid://kc1tqq5281xo" path="res://Assets/World/SeaCan1.glb" id="19_gipt1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6xh1p"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_leul7"]
+sky_material = SubResource("ProceduralSkyMaterial_6xh1p")
+
+[sub_resource type="Environment" id="Environment_201fe"]
+background_mode = 2
+sky = SubResource("Sky_leul7")
+glow_enabled = true
+adjustment_enabled = true
+adjustment_saturation = 0.5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jqta2"]
+emission_shape = 3
+emission_box_extents = Vector3(35, 0.2, 35)
+direction = Vector3(0, -1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wp4mh"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.49803922, 0.73333335, 1, 0.5764706)
+
+[sub_resource type="QuadMesh" id="QuadMesh_xjl2p"]
+material = SubResource("StandardMaterial3D_wp4mh")
+size = Vector2(0.03, 0.35)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jqta2"]
+font_size = 64
+font_color = Color(0.9659366, 0.65263337, 0, 1)
+outline_size = 32
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7rq2r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2bck7"]
+size = Vector3(3, 3, 6)
+
+[node name="Game" type="Node3D" unique_id=970682059]
+script = ExtResource("1_7rq2r")
+StartingWeapons = Array[ExtResource("2_ry528")]([ExtResource("3_gipt1"), ExtResource("4_pgw7i"), ExtResource("5_v7xhk")])
+StartingPassives = Array[ExtResource("6_v7xhk")]([ExtResource("7_wukv0")])
+MainMenuScenePath = "uid://bbxiu6v4ox67o"
+WinAtMinutes = 10
+
+[node name="DayNightCycle" type="Node3D" parent="." unique_id=367845322 node_paths=PackedStringArray("SunLight", "WorldEnv", "RainParticles", "RainAudioPlayer", "FollowTarget")]
+process_mode = 3
+script = ExtResource("1_f43ej")
+SunLight = NodePath("SunLight")
+WorldEnv = NodePath("WorldEnv")
+RainParticles = NodePath("RainParticles")
+RainAudioPlayer = NodePath("RainAudioPlayer")
+FollowTarget = NodePath("../Player")
+RainHeightOffset = 20.0
+SunsetLightColor = Color(0.95174557, 0.5546022, 0.3438476, 1)
+NightLightColor = Color(0.16514215, 0.24741018, 0.4746229, 1)
+NightEnergy = 0.2
+NightSaturation = 0.1
+
+[node name="SunLight" type="DirectionalLight3D" parent="DayNightCycle" unique_id=1487000922]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.99999946, 0.9549591, 0.60226244, 1)
+shadow_enabled = true
+
+[node name="WorldEnv" type="WorldEnvironment" parent="DayNightCycle" unique_id=2146659758]
+environment = SubResource("Environment_201fe")
+
+[node name="RainParticles" type="GPUParticles3D" parent="DayNightCycle" unique_id=1480463354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+amount = 8000
+sub_emitter = NodePath(".")
+lifetime = 2.1999999999999997
+visibility_aabb = AABB(-4, -25, -4, 40, 30, 40)
+process_material = SubResource("ParticleProcessMaterial_jqta2")
+draw_pass_1 = SubResource("QuadMesh_xjl2p")
+
+[node name="RainAudioPlayer" type="AudioStreamPlayer" parent="DayNightCycle" unique_id=322724153]
+stream = ExtResource("2_7rq2r")
+bus = &"Ambience"
+
+[node name="Spawner" parent="." unique_id=1573336677 node_paths=PackedStringArray("Player") instance=ExtResource("3_124qp")]
+Player = NodePath("../Player")
+EnemyTypes = Array[Object]([ExtResource("4_qolck"), ExtResource("5_ry528"), ExtResource("6_yhlfj")])
+BossTypes = Array[Object]([ExtResource("5_ry528"), ExtResource("6_yhlfj")])
+
+[node name="Player" parent="." unique_id=1469930856 instance=ExtResource("7_gipt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 10)
+
+[node name="GameCam" parent="." unique_id=2117252767 node_paths=PackedStringArray("Target") instance=ExtResource("8_pgw7i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, 0)
+Target = NodePath("../Player")
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=448159821]
+use_collision = true
+size = Vector3(2000, 1, 2000)
+material = ExtResource("9_v7xhk")
+
+[node name="ItemScatter" type="Node3D" parent="." unique_id=519831467]
+script = ExtResource("10_wukv0")
+Items = Array[ExtResource("11_hgvmy")]([ExtResource("12_ebcm8"), ExtResource("13_4v654")])
+AreaSize = Vector2(2000, 2000)
+DeadzoneRadius = 50.0
+ClusterRadius = 14.0
+ItemSpacing = 5.0
+GenerateOnReady = true
+
+[node name="IntroLayer" type="CanvasLayer" parent="." unique_id=811356938]
+
+[node name="IntroPanel" type="PanelContainer" parent="IntroLayer" unique_id=634557790]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="IntroLayer/IntroPanel" unique_id=284590004]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="IntroLayer/IntroPanel/MarginContainer" unique_id=762927191]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BLANK" type="Label" parent="IntroLayer/IntroPanel/MarginContainer/VBoxContainer" unique_id=835325397]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_jqta2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="IntroLayer/IntroPanel/MarginContainer/VBoxContainer" unique_id=162041411]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_jqta2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="IntroLayer/IntroPanel/MarginContainer/VBoxContainer" unique_id=3153342]
+custom_minimum_size = Vector2(1104, 320)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_jqta2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="IntroLayer/IntroPanel/MarginContainer/VBoxContainer" unique_id=1505157477]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7rq2r")
+text = "CONTINUE"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1489534994]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4, 0, 19.880428)
+
+[node name="blockbench_export" parent="Node3D" unique_id=328616292 instance=ExtResource("19_gipt1")]
+transform = Transform3D(0.38016412, 0, 0.92491907, 0, 1, 0, -0.92491907, 0, 0.38016412, -0.49544883, 0.5, 6.9842896)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/blockbench_export" unique_id=1198719155]
+collision_layer = 8
+collision_mask = 19
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/blockbench_export/StaticBody3D" unique_id=783854274]
+shape = SubResource("BoxShape3D_2bck7")
+
+[node name="blockbench_export3" parent="Node3D" unique_id=438651467 instance=ExtResource("19_gipt1")]
+transform = Transform3D(0.8974231, 0, 0.068057045, 0, 0.9, 0, -0.068057045, 0, 0.8974231, 2.9490347, 0.5, 3.1542554)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/blockbench_export3" unique_id=340123476]
+collision_layer = 8
+collision_mask = 19
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/blockbench_export3/StaticBody3D" unique_id=1749642960]
+shape = SubResource("BoxShape3D_2bck7")
+
+[node name="blockbench_export4" parent="Node3D" unique_id=1078915224 instance=ExtResource("19_gipt1")]
+transform = Transform3D(0.48507747, 0.34223962, 1.0428672, -0.1443386, 1.1501617, -0.3103133, -1.0880562, 0, 0.5060966, 0.48666763, 3.9653316, 4.9880795)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/blockbench_export4" unique_id=2051491619]
+collision_layer = 8
+collision_mask = 19
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/blockbench_export4/StaticBody3D" unique_id=822124815]
+shape = SubResource("BoxShape3D_2bck7")
+
+[node name="blockbench_export2" parent="Node3D" unique_id=354113671 instance=ExtResource("19_gipt1")]
+transform = Transform3D(-0.87089384, 0, 1.0961496, 0, 1.4, 0, -1.0961496, 0, -0.87089384, -5.9808426, 0.5, 4.696779)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/blockbench_export2" unique_id=441781627]
+collision_layer = 8
+collision_mask = 19
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/blockbench_export2/StaticBody3D" unique_id=879237666]
+shape = SubResource("BoxShape3D_2bck7")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bhh0bpcu54sgk"]
+
+[ext_resource type="Script" uid="uid://ctj15kkqb30sl" path="res://Scripts/Damage.cs" id="1_dn56n"]
+
+[node name="Damage" type="Label3D" unique_id=1393659922]
+pixel_size = 0.02
+billboard = 1
+no_depth_test = true
+texture_filter = 0
+text = "0"
+script = ExtResource("1_dn56n")

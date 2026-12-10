@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="Circular" format=3 uid="uid://ca47f0e4edn0h"]
+
+[ext_resource type="Resource" uid="uid://cwfdfwr07urgm" path="res://Resources/Weapons/Circular/IronSword.tres" id="1_wrg1q"]
+[ext_resource type="Texture2D" uid="uid://cbok0d5gtwdj4" path="res://Assets/Sprites/IronSword.png" id="2_nnvur"]
+[ext_resource type="Resource" uid="uid://b60rla1bady4r" path="res://Resources/Items/MagnetItem.tres" id="3_bmf8e"]
+[ext_resource type="PackedScene" uid="uid://4ll5iyguwp62" path="res://Assets/StoneSword.glb" id="4_wrg1q"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_bhjnb"]
+[ext_resource type="Script" uid="uid://bnr4o46i2ua3i" path="res://Scripts/CircularUpgrade.cs" id="6_fpljj"]
+[ext_resource type="Script" uid="uid://bd7q50k18br7k" path="res://Scripts/Circular.cs" id="7_78fo8"]
+
+[sub_resource type="Resource" id="Resource_mnxc3"]
+script = ExtResource("6_fpljj")
+Amount = 1
+Description = "+1 Blade"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_u85gf"]
+script = ExtResource("6_fpljj")
+AngularSpeed = 50.0
+Description = "+50 Speed"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_55lrj"]
+script = ExtResource("6_fpljj")
+Damage = 3.0
+Description = "+3 Damage"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_bhsyn"]
+script = ExtResource("6_fpljj")
+Radius = 1.0
+Description = "+1 Radius"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[sub_resource type="Resource" id="Resource_wbdch"]
+script = ExtResource("6_fpljj")
+Amount = 2
+Description = "+2 Blades"
+metadata/_custom_type_script = "uid://bnr4o46i2ua3i"
+
+[resource]
+script = ExtResource("7_78fo8")
+AngularSpeed = 100.0
+Radius = 2.0
+Damage = 2.0
+ProjectileNode = ExtResource("4_wrg1q")
+Upgrades = Array[ExtResource("5_bhjnb")]([SubResource("Resource_mnxc3"), SubResource("Resource_u85gf"), SubResource("Resource_55lrj"), SubResource("Resource_bhsyn"), SubResource("Resource_wbdch")])
+ItemNeeded = ExtResource("3_bmf8e")
+Evolution = ExtResource("1_wrg1q")
+Title = "Stone Sword"
+Icon = ExtResource("2_nnvur")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://bd7q50k18br7k"

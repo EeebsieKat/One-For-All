@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SingleShot" format=3 uid="uid://b7a4crx2pf32d"]
+
+[ext_resource type="Texture2D" uid="uid://bpkxhv68nivrb" path="res://Assets/Sprites/GoldBow.png" id="1_axq73"]
+[ext_resource type="PackedScene" uid="uid://d3tg5hjkl4tvt" path="res://Assets/GoldBow.glb" id="2_mf8of"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="3_hbjr0"]
+[ext_resource type="AudioStream" uid="uid://dl6x2hu1f30y6" path="res://Assets/Sounds/bowshot.mp3" id="3_mf8of"]
+[ext_resource type="Script" uid="uid://xdhkc1fk1whr" path="res://Scripts/ProjectileUpgrade.cs" id="4_uywlm"]
+[ext_resource type="Script" uid="uid://7f83usw0sv8c" path="res://Scripts/SingleShot.cs" id="5_3mld1"]
+
+[sub_resource type="Resource" id="Resource_gxlcc"]
+script = ExtResource("4_uywlm")
+Damage = 1.0
+Description = "+1 Damage"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_3vgpr"]
+script = ExtResource("4_uywlm")
+Cooldown = -0.2
+Description = "-0.2s Cooldown"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_y4qeh"]
+script = ExtResource("4_uywlm")
+Speed = 5.0
+Description = "+5 Speed"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_8wk0i"]
+script = ExtResource("4_uywlm")
+Damage = 5.0
+Cooldown = 0.5
+Description = "+5 Damage
++0.5 Cooldown"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[sub_resource type="Resource" id="Resource_7pls0"]
+script = ExtResource("4_uywlm")
+Speed = 10.0
+Damage = -1.0
+Description = "+10 Speed
+-1 Damage"
+metadata/_custom_type_script = "uid://xdhkc1fk1whr"
+
+[resource]
+script = ExtResource("5_3mld1")
+Model = ExtResource("2_mf8of")
+Damage = 12.0
+Cooldown = 0.4
+Speed = 40.0
+Upgrades = Array[ExtResource("3_hbjr0")]([SubResource("Resource_gxlcc"), SubResource("Resource_3vgpr"), SubResource("Resource_y4qeh"), SubResource("Resource_8wk0i"), SubResource("Resource_7pls0")])
+Sound = ExtResource("3_mf8of")
+Title = "Gold Bow"
+Icon = ExtResource("1_axq73")
+MaxLevel = 0
+metadata/_custom_type_script = "uid://7f83usw0sv8c"

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="TriShot" format=3 uid="uid://b1lwluhgu0pvl"]
+
+[ext_resource type="Resource" uid="uid://bcjivjln0thgh" path="res://Resources/Weapons/Triple Shot/MoonScythe.tres" id="1_cyrr5"]
+[ext_resource type="Texture2D" uid="uid://cwbifl61r61qk" path="res://Assets/Sprites/DarkScythe.png" id="1_edpjg"]
+[ext_resource type="PackedScene" uid="uid://c8f1leku2pwt4" path="res://Assets/DarkScythe.glb" id="2_croq5"]
+[ext_resource type="Resource" uid="uid://bnatwedq3n7gg" path="res://Resources/Items/TelescopeItem.tres" id="3_ae065"]
+[ext_resource type="PackedScene" uid="uid://b2d0vpfmkr04l" path="res://Scenes/Weapons/MagicArrow.tscn" id="3_croq5"]
+[ext_resource type="AudioStream" uid="uid://dl6x2hu1f30y6" path="res://Assets/Sounds/bowshot.mp3" id="4_cyrr5"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_ae065"]
+[ext_resource type="Script" uid="uid://dhraimuelx1ns" path="res://Scripts/TriShot.cs" id="6_cvnmv"]
+[ext_resource type="Script" uid="uid://c7tks4565j64" path="res://Scripts/TriShotUpgrade.cs" id="6_edpjg"]
+
+[sub_resource type="Resource" id="Resource_sbk5d"]
+script = ExtResource("6_edpjg")
+Speed = 25.0
+Description = "+25 Speed"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_tg0qr"]
+script = ExtResource("6_edpjg")
+SpreadAngleDeg = -5.0
+Description = "-5 Spread"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_udv2i"]
+script = ExtResource("6_edpjg")
+SpreadAngleDeg = 5.0
+Description = "+5 Spread"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_4u40q"]
+script = ExtResource("6_edpjg")
+Damage = 3.0
+Description = "+3 Damage"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[sub_resource type="Resource" id="Resource_p7eiq"]
+script = ExtResource("6_edpjg")
+Cooldown = -0.2
+Description = "-0.2 Cooldown"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
+[resource]
+script = ExtResource("6_cvnmv")
+SpreadAngleDeg = 22.5
+Model = ExtResource("2_croq5")
+Damage = 10.0
+Cooldown = 0.75
+Speed = 75.0
+ProjectileNode = ExtResource("3_croq5")
+Upgrades = Array[ExtResource("5_ae065")]([SubResource("Resource_sbk5d"), SubResource("Resource_tg0qr"), SubResource("Resource_udv2i"), SubResource("Resource_4u40q"), SubResource("Resource_p7eiq")])
+ItemNeeded = ExtResource("3_ae065")
+Evolution = ExtResource("1_cyrr5")
+Sound = ExtResource("4_cyrr5")
+Title = "Dark Scythe"
+Icon = ExtResource("1_edpjg")
+MaxLevel = 10
+metadata/_custom_type_script = "uid://dhraimuelx1ns"

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="TurretWeapon" format=3 uid="uid://bwjt6h4363e6x"]
+
+[ext_resource type="Texture2D" uid="uid://cwdf5i1q0ytfk" path="res://Assets/Sprites/lasersentry.png" id="1_j1cco"]
+[ext_resource type="PackedScene" uid="uid://co7na0g1i8s3h" path="res://Assets/World/lasersentry.glb" id="2_52tlv"]
+[ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_evl6x"]
+[ext_resource type="AudioStream" uid="uid://dluiedynnu1br" path="res://Assets/Sounds/shot.mp3" id="4_ewacw"]
+[ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_wl45y"]
+[ext_resource type="Script" uid="uid://b21f4w5b2h2nl" path="res://Scripts/TurretUpgrade.cs" id="6_52tlv"]
+[ext_resource type="Script" uid="uid://dv8p50emdbkh4" path="res://Scripts/TurretWeapon.cs" id="6_ug2lv"]
+
+[sub_resource type="Resource" id="Resource_evl6x"]
+script = ExtResource("6_52tlv")
+MaxTurrets = 1
+Description = "+1 Max
+Turrets"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_ewacw"]
+script = ExtResource("6_52tlv")
+TurretLifetime = 3.0
+Description = "+3 Turret
+Lifetime"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_wl45y"]
+script = ExtResource("6_52tlv")
+Damage = 5.0
+Description = "+5 Turret
+Damage"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_ug2lv"]
+script = ExtResource("6_52tlv")
+Cooldown = -0.2
+Description = "-0.2 Turret
+Cooldown"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[sub_resource type="Resource" id="Resource_u0k7d"]
+script = ExtResource("6_52tlv")
+FireInterval = -0.2
+Description = "-0.2 Turret Fire
+Interval"
+metadata/_custom_type_script = "uid://b21f4w5b2h2nl"
+
+[resource]
+script = ExtResource("6_ug2lv")
+MaxTurrets = 10
+TurretLifetime = 120.0
+FireInterval = 0.5
+AttackRange = 16.0
+TurretModel = ExtResource("2_52tlv")
+Damage = 10.0
+Cooldown = 1.0
+Speed = 75.0
+ProjectileNode = ExtResource("3_evl6x")
+Upgrades = Array[ExtResource("5_wl45y")]([SubResource("Resource_evl6x"), SubResource("Resource_ewacw"), SubResource("Resource_wl45y"), SubResource("Resource_ug2lv"), SubResource("Resource_u0k7d")])
+Sound = ExtResource("4_ewacw")
+Title = "LaserSentry"
+Icon = ExtResource("1_j1cco")
+MaxLevel = 0
+metadata/_custom_type_script = "uid://dv8p50emdbkh4"

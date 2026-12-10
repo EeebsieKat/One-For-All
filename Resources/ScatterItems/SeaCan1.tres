@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ScatterItem" format=3 uid="uid://crli3enpydr0w"]
+
+[ext_resource type="Script" uid="uid://dj01c7lhqd4lu" path="res://Scripts/ScatterItem.cs" id="1_d8dsr"]
+[ext_resource type="PackedScene" uid="uid://bxi1kad36skq2" path="res://Scenes/World/Destructable.tscn" id="1_qlu2t"]
+
+[resource]
+script = ExtResource("1_d8dsr")
+Scene = ExtResource("1_qlu2t")
+Weight = 0.3
+MinScale = 0.9
+MaxScale = 1.1
+metadata/_custom_type_script = "uid://dj01c7lhqd4lu"
