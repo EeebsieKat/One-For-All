@@ -2,7 +2,6 @@
 
 [ext_resource type="Resource" uid="uid://dxegfn31dkj8e" path="res://Resources/Weapons/Single Shot/IronBow.tres" id="1_ev0cn"]
 [ext_resource type="Texture2D" uid="uid://fdfru4n8f4wp" path="res://Assets/Sprites/IronBow.png" id="2_djxmd"]
-[ext_resource type="Resource" uid="uid://ce5ppqb0phlcp" path="res://Resources/Items/HermesWingsItem.tres" id="3_iqo44"]
 [ext_resource type="PackedScene" uid="uid://bgng6scd7b7hb" path="res://Assets/StoneBow.glb" id="4_ev0cn"]
 [ext_resource type="PackedScene" uid="uid://le3egcw2kbsx" path="res://Scenes/Projectile.tscn" id="5_x5vcr"]
 [ext_resource type="AudioStream" uid="uid://dl6x2hu1f30y6" path="res://Assets/Sounds/bowshot.mp3" id="6_exkk3"]
@@ -52,7 +51,6 @@ Cooldown = 1.0
 Speed = 20.0
 ProjectileNode = ExtResource("5_x5vcr")
 Upgrades = Array[ExtResource("7_2l53d")]([SubResource("Resource_ksbbd"), SubResource("Resource_ksh6s"), SubResource("Resource_2evvl"), SubResource("Resource_iy425"), SubResource("Resource_glx4g")])
-ItemNeeded = ExtResource("3_iqo44")
 Evolution = ExtResource("1_ev0cn")
 Sound = ExtResource("6_exkk3")
 Title = "Stone Bow"

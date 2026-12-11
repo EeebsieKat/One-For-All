@@ -3,7 +3,6 @@
 [ext_resource type="Resource" uid="uid://b1lwluhgu0pvl" path="res://Resources/Weapons/Triple Shot/DarkScythe.tres" id="1_8whkb"]
 [ext_resource type="Texture2D" uid="uid://dobjwy6s1fjlb" path="res://Assets/Sprites/Scythe.png" id="1_lclhk"]
 [ext_resource type="PackedScene" uid="uid://w14odtj2t1ey" path="res://Assets/Scythe.glb" id="2_rcfku"]
-[ext_resource type="Resource" uid="uid://bnatwedq3n7gg" path="res://Resources/Items/TelescopeItem.tres" id="3_5xhdi"]
 [ext_resource type="PackedScene" uid="uid://b2d0vpfmkr04l" path="res://Scenes/Weapons/MagicArrow.tscn" id="3_cwee7"]
 [ext_resource type="AudioStream" uid="uid://dl6x2hu1f30y6" path="res://Assets/Sounds/bowshot.mp3" id="4_8whkb"]
 [ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_5xhdi"]
@@ -48,7 +47,6 @@ Cooldown = 1.25
 Speed = 50.0
 ProjectileNode = ExtResource("3_cwee7")
 Upgrades = Array[ExtResource("5_5xhdi")]([SubResource("Resource_sbk5d"), SubResource("Resource_tg0qr"), SubResource("Resource_udv2i"), SubResource("Resource_4u40q"), SubResource("Resource_p7eiq")])
-ItemNeeded = ExtResource("3_5xhdi")
 Evolution = ExtResource("1_8whkb")
 Sound = ExtResource("4_8whkb")
 Title = "Scythe"

@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bcpcyosc41pr4" path="res://Assets/Sprites/mp3.png" id="1_dh1d3"]
 [ext_resource type="Resource" uid="uid://dnon8gekp8fbq" path="res://Resources/Weapons/Shotgun/Revolver.tres" id="1_wy1ru"]
 [ext_resource type="PackedScene" uid="uid://cdvpbg8byelyo" path="res://Assets/World/mp3.glb" id="2_dh1d3"]
-[ext_resource type="Resource" uid="uid://6h1pjrmsnlng" path="res://Resources/Items/RegenContainerItem.tres" id="3_cqrm5"]
 [ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_lx34c"]
 [ext_resource type="AudioStream" uid="uid://dluiedynnu1br" path="res://Assets/Sounds/shot.mp3" id="4_mxw3w"]
 [ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_t0460"]
@@ -51,7 +50,6 @@ Cooldown = 0.75
 Speed = 100.0
 ProjectileNode = ExtResource("3_lx34c")
 Upgrades = Array[ExtResource("5_t0460")]([SubResource("Resource_4v654"), SubResource("Resource_leul7"), SubResource("Resource_wp4mh"), SubResource("Resource_y0yaw"), SubResource("Resource_yl3ua")])
-ItemNeeded = ExtResource("3_cqrm5")
 Evolution = ExtResource("1_wy1ru")
 Sound = ExtResource("4_mxw3w")
 Title = "MP3"

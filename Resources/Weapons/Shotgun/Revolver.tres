@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="Shotgun" format=3 uid="uid://dnon8gekp8fbq"]
 
+[ext_resource type="Texture2D" uid="uid://bnwn6a6nh6q5l" path="res://Assets/Sprites/revolver.png" id="1_44nqc"]
 [ext_resource type="PackedScene" uid="uid://csvmdvb5k8e5t" path="res://Assets/World/revolver.glb" id="2_anjvn"]
 [ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_ugy0j"]
 [ext_resource type="AudioStream" uid="uid://dluiedynnu1br" path="res://Assets/Sounds/shot.mp3" id="4_aaftg"]
@@ -39,13 +40,17 @@ metadata/_custom_type_script = "uid://dk17e4heq7x0a"
 
 [resource]
 script = ExtResource("7_mrg0x")
+PelletCount = 20
+ConeSpreadDeg = 10.0
+SpeedJitterPercent = 0.5
 Model = ExtResource("2_anjvn")
-Damage = 8.0
-Cooldown = 0.75
-Speed = 100.0
+Damage = 14.0
+Cooldown = 0.5
+Speed = 200.0
 ProjectileNode = ExtResource("3_ugy0j")
 Upgrades = Array[ExtResource("5_hly1b")]([SubResource("Resource_4v654"), SubResource("Resource_leul7"), SubResource("Resource_wp4mh"), SubResource("Resource_y0yaw"), SubResource("Resource_yl3ua")])
 Sound = ExtResource("4_aaftg")
-Title = "Flintlock Rifle"
-MaxLevel = 10
+Title = "Revolver"
+Icon = ExtResource("1_44nqc")
+MaxLevel = 0
 metadata/_custom_type_script = "uid://dnd85tow1oj88"

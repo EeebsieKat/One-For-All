@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://d3b4743ar5eon" path="res://Assets/Sprites/gatlingsentry.png" id="1_l8nbj"]
 [ext_resource type="PackedScene" uid="uid://bcdikvf8nholr" path="res://Assets/World/gatlingsentry.glb" id="2_5dkth"]
 [ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_dalix"]
-[ext_resource type="Resource" uid="uid://cr7xgqe10ljbn" path="res://Resources/Items/MightFeatherItem.tres" id="3_jv5qh"]
 [ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_jv5qh"]
 [ext_resource type="AudioStream" uid="uid://c1cbsv4yw6kpo" path="res://Assets/Sounds/pickup.mp3" id="5_ksy1e"]
 [ext_resource type="Script" uid="uid://dv8p50emdbkh4" path="res://Scripts/TurretWeapon.cs" id="6_10si0"]
@@ -55,7 +54,6 @@ Cooldown = 2.0
 Speed = 50.0
 ProjectileNode = ExtResource("3_dalix")
 Upgrades = Array[ExtResource("5_jv5qh")]([SubResource("Resource_l8nbj"), SubResource("Resource_5dkth"), SubResource("Resource_dalix"), SubResource("Resource_ksy1e"), SubResource("Resource_jv5qh")])
-ItemNeeded = ExtResource("3_jv5qh")
 Evolution = ExtResource("1_ksy1e")
 Sound = ExtResource("5_ksy1e")
 Title = "Gatling Sentry"

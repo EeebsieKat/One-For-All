@@ -4,7 +4,6 @@
 [ext_resource type="Resource" uid="uid://c5dmks17o5la1" path="res://Resources/Weapons/Shotgun/Mp3.tres" id="1_s8kqm"]
 [ext_resource type="PackedScene" uid="uid://v5kwvy6vnsu6" path="res://Assets/World/woodRifle.glb" id="2_eea41"]
 [ext_resource type="PackedScene" uid="uid://bjs7f43bhikyw" path="res://Scenes/Weapons/Bullet.tscn" id="3_b1ejj"]
-[ext_resource type="Resource" uid="uid://6h1pjrmsnlng" path="res://Resources/Items/RegenContainerItem.tres" id="3_sasbk"]
 [ext_resource type="AudioStream" uid="uid://dluiedynnu1br" path="res://Assets/Sounds/shot.mp3" id="4_cqtgp"]
 [ext_resource type="Script" uid="uid://btb25idb2c33g" path="res://Scripts/Upgrade.cs" id="5_vuim1"]
 [ext_resource type="Script" uid="uid://dk17e4heq7x0a" path="res://Scripts/ShotgunUpgrade.cs" id="6_vt460"]
@@ -48,7 +47,6 @@ Cooldown = 1.0
 Speed = 75.0
 ProjectileNode = ExtResource("3_b1ejj")
 Upgrades = Array[ExtResource("5_vuim1")]([SubResource("Resource_4v654"), SubResource("Resource_leul7"), SubResource("Resource_wp4mh"), SubResource("Resource_y0yaw"), SubResource("Resource_yl3ua")])
-ItemNeeded = ExtResource("3_sasbk")
 Evolution = ExtResource("1_s8kqm")
 Sound = ExtResource("4_cqtgp")
 Title = "Flintlock Rifle"

@@ -10,10 +10,8 @@
 [ext_resource type="Resource" uid="uid://b6aj336qojufo" path="res://Resources/Enemies/FadeEnemy.tres" id="4_qolck"]
 [ext_resource type="Resource" uid="uid://mfbqeppjrntg" path="res://Resources/Enemies/MimicEnemy.tres" id="5_ry528"]
 [ext_resource type="Resource" uid="uid://b2hy43wsl26nd" path="res://Resources/Weapons/Triple Shot/Scythe.tres" id="5_v7xhk"]
-[ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="6_v7xhk"]
 [ext_resource type="Resource" uid="uid://cdedqfm4se0h0" path="res://Resources/Enemies/FadeBruteEnemy.tres" id="6_yhlfj"]
 [ext_resource type="PackedScene" uid="uid://dt26v3b848wap" path="res://Scenes/Player.tscn" id="7_gipt1"]
-[ext_resource type="Resource" uid="uid://ce5ppqb0phlcp" path="res://Resources/Items/HermesWingsItem.tres" id="7_wukv0"]
 [ext_resource type="PackedScene" uid="uid://dsqewxoeimkuj" path="res://Scenes/GameCam.tscn" id="8_pgw7i"]
 [ext_resource type="Material" uid="uid://ccaf2tsksc3pe" path="res://Resources/Dirt.tres" id="9_v7xhk"]
 [ext_resource type="Script" uid="uid://xxm06867mfhx" path="res://Scripts/Scatter.cs" id="10_wukv0"]
@@ -65,7 +63,6 @@ size = Vector3(3, 3, 6)
 [node name="Game" type="Node3D" unique_id=970682059]
 script = ExtResource("1_7rq2r")
 StartingWeapons = Array[ExtResource("2_ry528")]([ExtResource("3_gipt1"), ExtResource("4_pgw7i"), ExtResource("5_v7xhk")])
-StartingPassives = Array[ExtResource("6_v7xhk")]([ExtResource("7_wukv0")])
 MainMenuScenePath = "uid://bbxiu6v4ox67o"
 WinAtMinutes = 10
 

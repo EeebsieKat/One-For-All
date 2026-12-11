@@ -539,14 +539,14 @@ stretch_mode = 5
 transform = Transform3D(-1.1999999, 0, 1.0490733e-07, 0, 1.1999999, 0, -1.0490733e-07, 0, -1.1999999, 0, 0, 0)
 
 [node name="Skeleton3D" parent="PlayerModel/ROOT" parent_id_path=PackedInt32Array(105510572, 1698553126) index="0" unique_id=1061923956]
-bones/1/position = Vector3(0, 0.25038695, 0)
-bones/1/rotation = Quaternion(0, 0.019139646, 0, 0.9998169)
-bones/4/rotation = Quaternion(0.17634659, -0.18468638, 0.07555791, 0.96388996)
-bones/5/rotation = Quaternion(-0.16831052, 0.06755084, -0.03243884, 0.98288167)
-bones/8/position = Vector3(0.0625, -0.0028054423, 0.029710377)
-bones/8/rotation = Quaternion(-0.00285287, -0.06534091, 0.043525793, 0.9969092)
-bones/9/position = Vector3(-0.0625, 0.029632172, -0.03673019)
-bones/9/rotation = Quaternion(-0.06609197, 0.11000731, -0.014661759, 0.99162257)
+bones/1/position = Vector3(0, 0.2503072, 0)
+bones/1/rotation = Quaternion(0, 0.01967057, 0, 0.9998065)
+bones/4/rotation = Quaternion(0.18095122, -0.18432316, 0.076439716, 0.9630362)
+bones/5/rotation = Quaternion(-0.17300601, 0.0677051, -0.032115627, 0.98206604)
+bones/8/position = Vector3(0.0625, -0.0023041219, 0.03305027)
+bones/8/rotation = Quaternion(-0.0028528702, -0.065340914, 0.043525796, 0.99690926)
+bones/9/position = Vector3(-0.0625, 0.02995393, -0.038666565)
+bones/9/rotation = Quaternion(-0.06634689, 0.11001107, -0.014633478, 0.9916055)
 
 [node name="AnimationTree" type="AnimationTree" parent="PlayerModel" unique_id=1996133278]
 tree_root = SubResource("AnimationNodeBlendSpace1D_jqta2")
