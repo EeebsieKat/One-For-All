@@ -11,40 +11,42 @@
 
 [sub_resource type="Resource" id="Resource_4v654"]
 script = ExtResource("6_vt460")
-Speed = 25.0
-Description = "+25 Speed"
-metadata/_custom_type_script = "uid://dk17e4heq7x0a"
-
-[sub_resource type="Resource" id="Resource_leul7"]
-script = ExtResource("6_vt460")
 PelletCount = 2
 Description = "+2 Bullets"
 metadata/_custom_type_script = "uid://dk17e4heq7x0a"
 
+[sub_resource type="Resource" id="Resource_leul7"]
+script = ExtResource("6_vt460")
+ConeSpreadDeg = 5.0
+Description = "+5 Spread"
+metadata/_custom_type_script = "uid://dk17e4heq7x0a"
+
 [sub_resource type="Resource" id="Resource_wp4mh"]
 script = ExtResource("6_vt460")
-ConeSpreadDeg = -10.0
-Description = "-10 Spread"
+Damage = 1.0
+Description = "+1 Damage"
 metadata/_custom_type_script = "uid://dk17e4heq7x0a"
 
 [sub_resource type="Resource" id="Resource_y0yaw"]
 script = ExtResource("6_vt460")
-Damage = 3.0
-Description = "+3 Damage"
+Cooldown = -0.1
+Description = "-0.1s Cooldown"
 metadata/_custom_type_script = "uid://dk17e4heq7x0a"
 
 [sub_resource type="Resource" id="Resource_yl3ua"]
 script = ExtResource("6_vt460")
-Cooldown = -0.1
-Description = "-0.1 Cooldown"
+Speed = 25.0
+Description = "+25 Speed"
 metadata/_custom_type_script = "uid://dk17e4heq7x0a"
 
 [resource]
 script = ExtResource("7_bycmu")
+ConeSpreadDeg = 30.0
+SpeedJitterPercent = 0.15
 Model = ExtResource("2_eea41")
-Damage = 5.0
-Cooldown = 1.0
-Speed = 75.0
+Damage = 2.0
+Cooldown = 0.9
+Speed = 70.0
 ProjectileNode = ExtResource("3_b1ejj")
 Upgrades = Array[ExtResource("5_vuim1")]([SubResource("Resource_4v654"), SubResource("Resource_leul7"), SubResource("Resource_wp4mh"), SubResource("Resource_y0yaw"), SubResource("Resource_yl3ua")])
 Evolution = ExtResource("1_s8kqm")

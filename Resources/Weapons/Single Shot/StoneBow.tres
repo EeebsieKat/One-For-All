@@ -17,8 +17,8 @@ metadata/_custom_type_script = "uid://xdhkc1fk1whr"
 
 [sub_resource type="Resource" id="Resource_ksh6s"]
 script = ExtResource("8_gbokn")
-Cooldown = -0.2
-Description = "-0.2s Cooldown"
+Cooldown = -0.1
+Description = "-0.1s Cooldown"
 metadata/_custom_type_script = "uid://xdhkc1fk1whr"
 
 [sub_resource type="Resource" id="Resource_2evvl"]
@@ -29,26 +29,24 @@ metadata/_custom_type_script = "uid://xdhkc1fk1whr"
 
 [sub_resource type="Resource" id="Resource_iy425"]
 script = ExtResource("8_gbokn")
-Damage = 5.0
-Cooldown = 0.5
-Description = "+5 Damage
-+0.5 Cooldown"
+Damage = 3.0
+Cooldown = 0.05
+Description = "+3 Damage
++0.05s Cooldown"
 metadata/_custom_type_script = "uid://xdhkc1fk1whr"
 
 [sub_resource type="Resource" id="Resource_glx4g"]
 script = ExtResource("8_gbokn")
 Speed = 10.0
-Damage = -1.0
-Description = "+10 Speed
--1 Damage"
+Description = "+10 Speed"
 metadata/_custom_type_script = "uid://xdhkc1fk1whr"
 
 [resource]
 script = ExtResource("9_ocnma")
 Model = ExtResource("4_ev0cn")
-Damage = 5.0
-Cooldown = 1.0
-Speed = 20.0
+Damage = 4.0
+Cooldown = 0.5
+Speed = 30.0
 ProjectileNode = ExtResource("5_x5vcr")
 Upgrades = Array[ExtResource("7_2l53d")]([SubResource("Resource_ksbbd"), SubResource("Resource_ksh6s"), SubResource("Resource_2evvl"), SubResource("Resource_iy425"), SubResource("Resource_glx4g")])
 Evolution = ExtResource("1_ev0cn")

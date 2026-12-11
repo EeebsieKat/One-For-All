@@ -11,40 +11,40 @@
 
 [sub_resource type="Resource" id="Resource_sbk5d"]
 script = ExtResource("6_edpjg")
-Speed = 25.0
-Description = "+25 Speed"
+Damage = 3.0
+Description = "+3 Damage"
 metadata/_custom_type_script = "uid://c7tks4565j64"
 
 [sub_resource type="Resource" id="Resource_tg0qr"]
-script = ExtResource("6_edpjg")
-SpreadAngleDeg = -5.0
-Description = "-5 Spread"
-metadata/_custom_type_script = "uid://c7tks4565j64"
-
-[sub_resource type="Resource" id="Resource_udv2i"]
 script = ExtResource("6_edpjg")
 SpreadAngleDeg = 5.0
 Description = "+5 Spread"
 metadata/_custom_type_script = "uid://c7tks4565j64"
 
-[sub_resource type="Resource" id="Resource_4u40q"]
+[sub_resource type="Resource" id="Resource_udv2i"]
 script = ExtResource("6_edpjg")
 Damage = 3.0
 Description = "+3 Damage"
 metadata/_custom_type_script = "uid://c7tks4565j64"
 
+[sub_resource type="Resource" id="Resource_4u40q"]
+script = ExtResource("6_edpjg")
+Cooldown = -0.1
+Description = "-0.1s Cooldown"
+metadata/_custom_type_script = "uid://c7tks4565j64"
+
 [sub_resource type="Resource" id="Resource_p7eiq"]
 script = ExtResource("6_edpjg")
-Cooldown = -0.2
-Description = "-0.2 Cooldown"
+Speed = 25.0
+Description = "+25 Speed"
 metadata/_custom_type_script = "uid://c7tks4565j64"
 
 [resource]
 script = ExtResource("6_cvnmv")
 SpreadAngleDeg = 22.5
 Model = ExtResource("2_croq5")
-Damage = 10.0
-Cooldown = 0.75
+Damage = 7.0
+Cooldown = 1.1
 Speed = 75.0
 ProjectileNode = ExtResource("3_croq5")
 Upgrades = Array[ExtResource("5_ae065")]([SubResource("Resource_sbk5d"), SubResource("Resource_tg0qr"), SubResource("Resource_udv2i"), SubResource("Resource_4u40q"), SubResource("Resource_p7eiq")])

@@ -587,24 +587,6 @@ public partial class GameScene : Node3D
 
         if (weapon.MaxLevelReached())
             text += " (MAX)";
-        else if (weapon.IsUpgradable())
-        {
-            // Upgrades are applied in order: index = current level - 1
-            int index = weapon.Level - 1;
-            if (index >= 0 && index < weapon.Upgrades.Count && weapon.Upgrades[index] != null)
-            {
-                Upgrade next = weapon.Upgrades[index];
-                var parts = new List<string>();
-
-                if (next.Damage != 0f)
-                    parts.Add(next.Damage > 0 ? $"+{next.Damage:0.##} dmg" : $"{next.Damage:0.##} dmg");
-                if (next.Cooldown != 0f)
-                    parts.Add(next.Cooldown > 0 ? $"+{next.Cooldown:0.##}s cd" : $"{next.Cooldown:0.##}s cd");
-
-                if (parts.Count > 0)
-                    text += $"\n      next: {string.Join(", ", parts)}";
-            }
-        }
 
         if (weapon.Evolution != null)
         {
