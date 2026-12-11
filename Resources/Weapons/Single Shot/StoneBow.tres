@@ -55,5 +55,5 @@ Evolution = ExtResource("1_ev0cn")
 Sound = ExtResource("6_exkk3")
 Title = "Stone Bow"
 Icon = ExtResource("2_djxmd")
-MaxLevel = 10
+MaxLevel = 1
 metadata/_custom_type_script = "uid://7f83usw0sv8c"

@@ -24,7 +24,6 @@
 [ext_resource type="Resource" uid="uid://b2hy43wsl26nd" path="res://Resources/Weapons/Triple Shot/Scythe.tres" id="20_00okb"]
 [ext_resource type="Resource" uid="uid://cp0fqsqgem084" path="res://Resources/Weapons/Single Shot/StoneBow.tres" id="23_vmcrb"]
 [ext_resource type="Resource" uid="uid://dayfhfe01s7pf" path="res://Resources/Weapons/Shotgun/Rifle.tres" id="25_8p516"]
-[ext_resource type="Resource" uid="uid://c7f7t64h2tfi" path="res://Resources/Weapons/Turret/GatlingSentry.tres" id="30_o2sks"]
 [ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="31_3rw25"]
 [ext_resource type="Resource" uid="uid://bnatwedq3n7gg" path="res://Resources/Items/TelescopeItem.tres" id="32_u4y2r"]
 [ext_resource type="Resource" uid="uid://ce1qy5dujqptm" path="res://Resources/Items/SentinelsArmorItem.tres" id="33_tbv6f"]
@@ -343,7 +342,7 @@ patch_margin_bottom = 20
 script = ExtResource("15_lslt6")
 OpenSound = ExtResource("17_m0x7a")
 NewItemChance = 0.1
-UnlockableWeapons = Array[ExtResource("19_opqna")]([ExtResource("20_00okb"), ExtResource("23_vmcrb"), ExtResource("25_8p516"), ExtResource("30_o2sks")])
+UnlockableWeapons = Array[ExtResource("19_opqna")]([ExtResource("20_00okb"), ExtResource("23_vmcrb"), ExtResource("25_8p516")])
 UnlockablePassives = Array[ExtResource("31_3rw25")]([ExtResource("32_u4y2r"), ExtResource("33_tbv6f"), ExtResource("34_vp15a"), ExtResource("35_fayk8"), ExtResource("5_o3h8g"), ExtResource("7_5v66d"), ExtResource("36_ddly5"), ExtResource("37_omi2y")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/Chest" unique_id=1706634889]
@@ -539,14 +538,14 @@ stretch_mode = 5
 transform = Transform3D(-1.1999999, 0, 1.0490733e-07, 0, 1.1999999, 0, -1.0490733e-07, 0, -1.1999999, 0, 0, 0)
 
 [node name="Skeleton3D" parent="PlayerModel/ROOT" parent_id_path=PackedInt32Array(105510572, 1698553126) index="0" unique_id=1061923956]
-bones/1/position = Vector3(0, 0.2503072, 0)
-bones/1/rotation = Quaternion(0, 0.01967057, 0, 0.9998065)
-bones/4/rotation = Quaternion(0.18095122, -0.18432316, 0.076439716, 0.9630362)
-bones/5/rotation = Quaternion(-0.17300601, 0.0677051, -0.032115627, 0.98206604)
-bones/8/position = Vector3(0.0625, -0.0023041219, 0.03305027)
-bones/8/rotation = Quaternion(-0.0028528702, -0.065340914, 0.043525796, 0.99690926)
-bones/9/position = Vector3(-0.0625, 0.02995393, -0.038666565)
-bones/9/rotation = Quaternion(-0.06634689, 0.11001107, -0.014633478, 0.9916055)
+bones/1/position = Vector3(0, 0.25514856, 0)
+bones/1/rotation = Quaternion(0, -0.019016853, 0, 0.9998192)
+bones/4/rotation = Quaternion(-0.15851033, -0.19934344, 0.008958498, 0.96698326)
+bones/5/rotation = Quaternion(0.17247197, 0.0526835, -0.053290185, 0.98216)
+bones/8/position = Vector3(0.0625, 0.025302278, -0.05540442)
+bones/8/rotation = Quaternion(-0.053632107, -0.06747329, 0.040140793, 0.99546957)
+bones/9/position = Vector3(-0.0625, 0.0034946955, 0.041795332)
+bones/9/rotation = Quaternion(-0.041018393, 0.10960179, -0.01743632, 0.9929758)
 
 [node name="AnimationTree" type="AnimationTree" parent="PlayerModel" unique_id=1996133278]
 tree_root = SubResource("AnimationNodeBlendSpace1D_jqta2")
