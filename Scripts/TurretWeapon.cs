@@ -59,7 +59,7 @@ public partial class TurretWeapon : Weapon
 			return;
 
 		Damage += chosenUpgrade.Damage;
-		Cooldown += chosenUpgrade.Cooldown;
+		Cooldown = Mathf.Max(MinCooldown, Cooldown + chosenUpgrade.Cooldown);
 
 		if (chosenUpgrade is TurretUpgrade turretUpgrade)
 		{

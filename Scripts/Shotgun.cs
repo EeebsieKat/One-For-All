@@ -65,7 +65,7 @@ public partial class Shotgun : Weapon
 			return;
 
 		Damage += chosenUpgrade.Damage;
-		Cooldown += chosenUpgrade.Cooldown;
+		Cooldown = Mathf.Max(MinCooldown, Cooldown + chosenUpgrade.Cooldown);
 
 		if (chosenUpgrade is ShotgunUpgrade shotgunUpgrade)
 		{

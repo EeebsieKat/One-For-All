@@ -203,41 +203,51 @@ public partial class Chest : NinePatchRect
         List<Item> upgrades = _options?.GetAvailableUpgrades();
         if (upgrades != null && upgrades.Count > 0)
         {
-            List<Item> candidates = new();
-            if (offeredUpgrades != null)
+            // Only offer items that still have a REAL upgrade entry left at their
+            // simulated level (repeat offers within one chest advance the offset).
+            // Without this filter the chest shows phantom upgrades that silently
+            // do nothing when accepted.
+            List<Item> pool = new();
+            foreach (Item candidate in upgrades)
             {
-                foreach (Item candidate in upgrades)
+                if (candidate == null)
+                    continue;
+
+                int off = 0;
+                upgradeLevelOffsets?.TryGetValue(candidate, out off);
+                if (HasRealUpgradeLeft(candidate, off))
+                    pool.Add(candidate);
+            }
+
+            if (pool.Count > 0)
+            {
+                List<Item> fresh = new();
+                if (offeredUpgrades != null)
                 {
-                    if (candidate != null && !offeredUpgrades.Contains(candidate))
-                        candidates.Add(candidate);
+                    foreach (Item candidate in pool)
+                    {
+                        if (!offeredUpgrades.Contains(candidate))
+                            fresh.Add(candidate);
+                    }
                 }
-            }
 
-            Item selected;
-            if (candidates.Count > 0)
-            {
-                selected = candidates[_rng.RandiRange(0, candidates.Count - 1)];
+                List<Item> source = fresh.Count > 0 ? fresh : pool;
+                Item selected = source[_rng.RandiRange(0, source.Count - 1)];
                 offeredUpgrades?.Add(selected);
-            }
-            else
-            {
-                // If every upgradable item has already been offered once in this chest,
-                // pick one and advance its simulated level offset so it doesn't show the exact same upgrade twice.
-                selected = upgrades[_rng.RandiRange(0, upgrades.Count - 1)];
-            }
 
-            int offset = 0;
-            if (upgradeLevelOffsets != null)
-            {
-                upgradeLevelOffsets.TryGetValue(selected, out offset);
-                upgradeLevelOffsets[selected] = offset + 1;
-            }
+                int offset = 0;
+                if (upgradeLevelOffsets != null)
+                {
+                    upgradeLevelOffsets.TryGetValue(selected, out offset);
+                    upgradeLevelOffsets[selected] = offset + 1;
+                }
 
-            return new PendingReward
-            {
-                Upgrade = selected,
-                DisplayName = GetUpgradeDisplayText(selected, offset)
-            };
+                return new PendingReward
+                {
+                    Upgrade = selected,
+                    DisplayName = GetUpgradeDisplayText(selected, offset)
+                };
+            }
         }
 
         // --- Fallback: gold ---
@@ -354,6 +364,27 @@ public partial class Chest : NinePatchRect
         if (prop != null && prop.PropertyType == typeof(int))
             return (int)prop.GetValue(item);
         return 1;
+    }
+
+    /// <summary>
+    /// True if the item still has a real upgrade entry for its next level.
+    /// Level counts from 1 and the Nth upgrade entry is applied at Level N
+    /// (index = Level - 1), matching Weapon.UpgradeItem / PassiveItem.UpgradeItem.
+    /// </summary>
+    private static bool HasRealUpgradeLeft(Item item, int levelOffset = 0)
+    {
+        if (item == null)
+            return false;
+
+        int index = GetCurrentLevel(item) + levelOffset - 1;
+
+        if (item is Weapon weapon)
+            return weapon.Upgrades != null && index >= 0 && index < weapon.Upgrades.Count;
+
+        if (item is PassiveItem passive)
+            return passive.Upgrades != null && index >= 0 && index < passive.Upgrades.Count;
+
+        return false;
     }
 
     private static string GetLevelSuffix(Item item, int levelOffset = 0)

@@ -49,6 +49,14 @@ public partial class GameScene : Node3D
     private Button _quitButton;
     private bool _isPausedMenuOpen = false;
 
+    // --- NEW: exit/restart confirmation popup (pause menu) ---
+    private CanvasLayer _confirmLayer;
+    private Label _confirmMessageLabel;
+    private Button _confirmAcceptButton;
+    private Button _confirmCancelButton;
+    private enum ConfirmAction { None, Restart, Quit }
+    private ConfirmAction _pendingConfirmAction = ConfirmAction.None;
+
     // --- NEW: pause menu items panel ---
     private VBoxContainer _itemsListContainer;
     private Label _itemsHeaderLabel;
@@ -73,6 +81,7 @@ public partial class GameScene : Node3D
         _rng.Randomize();
 
         BuildPauseMenu();
+        BuildConfirmDialog();
         BuildEndScreen();
         HookPlayerDeath();
 
@@ -218,6 +227,15 @@ public partial class GameScene : Node3D
         if (@event.IsActionPressed("ui_cancel"))
         {
             GetViewport().SetInputAsHandled();
+
+            // Confirmation popup takes priority: Esc cancels it instead of
+            // toggling (or closing) the pause menu underneath it.
+            if (_confirmLayer != null && _confirmLayer.Visible)
+            {
+                OnConfirmCancelled();
+                return;
+            }
+
             TogglePauseMenu();
         }
     }
@@ -385,7 +403,8 @@ public partial class GameScene : Node3D
             Text = "Restart",
             CustomMinimumSize = new Vector2(0f, 40f)
         };
-        _restartButton.Pressed += OnRestartPressed;
+        // Pause menu restart asks for confirmation first (run progress is lost).
+        _restartButton.Pressed += OnPauseRestartPressed;
         vbox.AddChild(_restartButton);
 
         // --- NEW: items & upgrades section ---
@@ -421,9 +440,122 @@ public partial class GameScene : Node3D
             Text = string.IsNullOrWhiteSpace(MainMenuScenePath) ? "Quit" : "Main Menu",
             CustomMinimumSize = new Vector2(0f, 40f)
         };
-        quitButton.Pressed += OnQuitPressed;
+        // Pause menu quit asks for confirmation first (run progress is lost).
+        quitButton.Pressed += OnPauseQuitPressed;
         vbox.AddChild(quitButton);
         _quitButton = quitButton;
+    }
+
+    private void BuildConfirmDialog()
+    {
+        _confirmLayer = new CanvasLayer
+        {
+            Name = "ConfirmLayer",
+            Layer = 70, // above the pause menu (50) and end screen (60)
+            ProcessMode = ProcessModeEnum.Always,
+            Visible = false
+        };
+        AddChild(_confirmLayer);
+
+        var backdrop = new ColorRect
+        {
+            Name = "Backdrop",
+            Color = new Color(0f, 0f, 0f, 0.5f),
+            MouseFilter = Control.MouseFilterEnum.Stop
+        };
+        backdrop.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _confirmLayer.AddChild(backdrop);
+
+        var center = new CenterContainer
+        {
+            Name = "CenterContainer"
+        };
+        center.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _confirmLayer.AddChild(center);
+
+        var panel = new PanelContainer
+        {
+            Name = "ConfirmPanel",
+            CustomMinimumSize = new Vector2(420f, 0f)
+        };
+        center.AddChild(panel);
+
+        var margin = new MarginContainer
+        {
+            Name = "MarginContainer"
+        };
+        margin.AddThemeConstantOverride("margin_left", 24);
+        margin.AddThemeConstantOverride("margin_right", 24);
+        margin.AddThemeConstantOverride("margin_top", 20);
+        margin.AddThemeConstantOverride("margin_bottom", 20);
+        panel.AddChild(margin);
+
+        var vbox = new VBoxContainer
+        {
+            Name = "VBoxContainer"
+        };
+        vbox.AddThemeConstantOverride("separation", 16);
+        margin.AddChild(vbox);
+
+        _confirmMessageLabel = new Label
+        {
+            Name = "ConfirmMessage",
+            Text = "",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(360f, 0f)
+        };
+        _confirmMessageLabel.AddThemeFontSizeOverride("font_size", 18);
+        vbox.AddChild(_confirmMessageLabel);
+
+        var buttons = new HBoxContainer
+        {
+            Name = "Buttons",
+            Alignment = BoxContainer.AlignmentMode.Center,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+        };
+        buttons.AddThemeConstantOverride("separation", 16);
+        vbox.AddChild(buttons);
+
+        _confirmCancelButton = new Button
+        {
+            Name = "CancelButton",
+            Text = "Cancel",
+            CustomMinimumSize = new Vector2(120f, 40f)
+        };
+        _confirmCancelButton.Pressed += OnConfirmCancelled;
+        buttons.AddChild(_confirmCancelButton);
+
+        _confirmAcceptButton = new Button
+        {
+            Name = "AcceptButton",
+            Text = "Confirm",
+            CustomMinimumSize = new Vector2(120f, 40f)
+        };
+        _confirmAcceptButton.Pressed += OnConfirmAccepted;
+        buttons.AddChild(_confirmAcceptButton);
+    }
+
+    private void ShowConfirmDialog(ConfirmAction action)
+    {
+        _pendingConfirmAction = action;
+
+        bool quitToMenu = action == ConfirmAction.Quit && !string.IsNullOrWhiteSpace(MainMenuScenePath);
+        string target = action == ConfirmAction.Restart
+            ? "restart the run"
+            : quitToMenu ? "return to the main menu" : "quit the game";
+
+        _confirmMessageLabel.Text = $"Are you sure you want to {target}?\n\nYour run progress will not be saved.";
+        _confirmAcceptButton.Text = action == ConfirmAction.Restart ? "Restart" : (quitToMenu ? "Main Menu" : "Quit");
+
+        _confirmLayer.Show();
+        _confirmAcceptButton?.GrabFocus();
+    }
+
+    private void HideConfirmDialog()
+    {
+        _pendingConfirmAction = ConfirmAction.None;
+        _confirmLayer?.Hide();
     }
 
     private void TogglePauseMenu()
@@ -617,18 +749,65 @@ public partial class GameScene : Node3D
         ClosePauseMenu();
     }
 
+    // --- NEW: pause menu buttons open a confirmation popup first ---
+    private void OnPauseRestartPressed()
+    {
+        SoundManagert.Instance?.PlaySfx(AdvanceSound);
+        ShowConfirmDialog(ConfirmAction.Restart);
+    }
+
+    private void OnPauseQuitPressed()
+    {
+        SoundManagert.Instance?.PlaySfx(AdvanceSound);
+        ShowConfirmDialog(ConfirmAction.Quit);
+    }
+
+    private void OnConfirmAccepted()
+    {
+        SoundManagert.Instance?.PlaySfx(AdvanceSound);
+        ConfirmAction action = _pendingConfirmAction;
+        HideConfirmDialog();
+
+        if (action == ConfirmAction.Restart)
+            DoRestart();
+        else if (action == ConfirmAction.Quit)
+            DoQuit();
+        // ConfirmAction.None: dialog was already dismissed, nothing to do.
+    }
+
+    private void OnConfirmCancelled()
+    {
+        SoundManagert.Instance?.PlaySfx(AdvanceSound);
+        HideConfirmDialog();
+
+        // Back to the pause menu focus (it is still open underneath).
+        if (_isPausedMenuOpen)
+            _resumeButton?.GrabFocus();
+    }
+
+    // End screen: the run is already over, restart/quit immediately.
     private void OnRestartPressed()
     {
         SoundManagert.Instance?.PlaySfx(AdvanceSound);
+        DoRestart();
+    }
+
+    private void OnQuitPressed()
+    {
+        SoundManagert.Instance?.PlaySfx(AdvanceSound);
+        DoQuit();
+    }
+
+    private void DoRestart()
+    {
         _isPausedMenuOpen = false;
         _gameEnded = false;
         GetTree().Paused = false;
         GetTree().ReloadCurrentScene();
     }
 
-    private void OnQuitPressed()
+    private void DoQuit()
     {
-        SoundManagert.Instance?.PlaySfx(AdvanceSound);
         _isPausedMenuOpen = false;
         _gameEnded = false;
         GetTree().Paused = false;

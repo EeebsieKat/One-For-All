@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://4f7hnijlksmy"]
+
+[ext_resource type="Resource" uid="uid://d2pi5s47e6v3c" path="res://Resources/Items/XPGem.tres" id="1_2miy0"]
+[ext_resource type="Resource" uid="uid://cihn2euswa2td" path="res://Resources/Items/Gold.tres" id="2_nxxu5"]
+[ext_resource type="PackedScene" uid="uid://c8thahv3r610m" path="res://Assets/PlayerCharacter.glb" id="3_1fp64"]
+[ext_resource type="Script" uid="uid://cos838gj8pb12" path="res://Scripts/EnemyType.cs" id="4_87jny"]
+
+[resource]
+script = ExtResource("4_87jny")
+Title = "Mimic"
+ModelScene = ExtResource("3_1fp64")
+Health = 60.0
+Damage = 9.0
+Drops = Array[Object]([ExtResource("1_2miy0"), ExtResource("2_nxxu5")])
+metadata/_custom_type_script = "uid://cos838gj8pb12"

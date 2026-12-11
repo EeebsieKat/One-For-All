@@ -25,8 +25,11 @@
 [ext_resource type="Resource" uid="uid://cp0fqsqgem084" path="res://Resources/Weapons/Single Shot/StoneBow.tres" id="23_vmcrb"]
 [ext_resource type="Resource" uid="uid://dayfhfe01s7pf" path="res://Resources/Weapons/Shotgun/Rifle.tres" id="25_8p516"]
 [ext_resource type="Script" uid="uid://bppt0021upqa1" path="res://Scripts/PassiveItem.cs" id="31_3rw25"]
+[ext_resource type="Script" uid="uid://c7fa1brqtob5j" path="res://Scripts/BillboardHealthBar.cs" id="32_avx33"]
 [ext_resource type="Resource" uid="uid://bnatwedq3n7gg" path="res://Resources/Items/TelescopeItem.tres" id="32_u4y2r"]
 [ext_resource type="Resource" uid="uid://ce1qy5dujqptm" path="res://Resources/Items/SentinelsArmorItem.tres" id="33_tbv6f"]
+[ext_resource type="Texture2D" uid="uid://cjm1cw0kb36g5" path="res://Assets/Sprites/BillboardHealthBarFill.png" id="33_xixlo"]
+[ext_resource type="Texture2D" uid="uid://dt0o43h8s1356" path="res://Assets/Sprites/BillboardHealthBarOutline.png" id="34_bfbt0"]
 [ext_resource type="Resource" uid="uid://6h1pjrmsnlng" path="res://Resources/Items/RegenContainerItem.tres" id="34_vp15a"]
 [ext_resource type="Resource" uid="uid://cr7xgqe10ljbn" path="res://Resources/Items/MightFeatherItem.tres" id="35_fayk8"]
 [ext_resource type="Resource" uid="uid://4myxwqru106j" path="res://Resources/Items/HealthContainerItem.tres" id="36_ddly5"]
@@ -538,14 +541,14 @@ stretch_mode = 5
 transform = Transform3D(-1.1999999, 0, 1.0490733e-07, 0, 1.1999999, 0, -1.0490733e-07, 0, -1.1999999, 0, 0, 0)
 
 [node name="Skeleton3D" parent="PlayerModel/ROOT" parent_id_path=PackedInt32Array(105510572, 1698553126) index="0" unique_id=1061923956]
-bones/1/position = Vector3(0, 0.25197458, 0)
-bones/1/rotation = Quaternion(0, 0.008031459, 0, 0.99996775)
-bones/4/rotation = Quaternion(0.079253346, -0.19130598, 0.056745738, 0.9766785)
-bones/5/rotation = Quaternion(-0.0693617, 0.06397553, -0.039019547, 0.99477315)
-bones/8/position = Vector3(0.0625, -0.002654848, -0.02298137)
-bones/8/rotation = Quaternion(-0.00285287, -0.06534091, 0.043525793, 0.9969092)
-bones/9/position = Vector3(-0.0625, 0.022721894, -0.010567496)
-bones/9/rotation = Quaternion(-0.060517836, 0.10992318, -0.01527979, 0.9919784)
+bones/1/position = Vector3(0, 0.25350696, 0)
+bones/1/rotation = Quaternion(0, -0.0026665756, 0, 0.99999654)
+bones/4/rotation = Quaternion(-0.015006151, -0.19587517, 0.038091823, 0.9797739)
+bones/5/rotation = Quaternion(0.026591491, 0.059928093, -0.04498908, 0.9968338)
+bones/8/position = Vector3(0.0625, 0.002644335, -0.049519334)
+bones/8/rotation = Quaternion(-0.0071470686, -0.0655278, 0.043243926, 0.9968877)
+bones/9/position = Vector3(-0.0625, 0.015760146, 0.010982773)
+bones/9/rotation = Quaternion(-0.054383747, 0.10982662, -0.015959099, 0.99233353)
 
 [node name="AnimationTree" type="AnimationTree" parent="PlayerModel" unique_id=1996133278]
 tree_root = SubResource("AnimationNodeBlendSpace1D_jqta2")
@@ -574,6 +577,14 @@ collision_mask = 4
 [node name="Magnet" type="CollisionShape3D" parent="Magnet" unique_id=1511825367]
 unique_name_in_owner = true
 shape = SubResource("SphereShape3D_bhhdu")
+
+[node name="BillboardHealthBar" type="Node3D" parent="." unique_id=644722376]
+script = ExtResource("32_avx33")
+FillTexture = ExtResource("33_xixlo")
+OutlineTexture = ExtResource("34_bfbt0")
+HeightAbovePlayer = 2.0
+PixelSize = 0.04
+HideWhenFull = true
 
 [connection signal="pressed" from="UI/Chest/Open" to="UI/Chest" method="_on_open_pressed"]
 [connection signal="pressed" from="UI/Chest/Close" to="UI/Chest" method="_on_close_pressed"]

@@ -56,7 +56,7 @@ public partial class TriShot : Weapon
 			return;
 
 		Damage += chosenUpgrade.Damage;
-		Cooldown += chosenUpgrade.Cooldown;
+		Cooldown = Mathf.Max(MinCooldown, Cooldown + chosenUpgrade.Cooldown);
 
 		if (chosenUpgrade is TriShotUpgrade triUpgrade)
 		{

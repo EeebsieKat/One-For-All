@@ -30,10 +30,11 @@ metadata/_custom_type_script = "uid://dotee2ts8musy"
 script = ExtResource("2_0inek")
 Description = "+5 Max Health"
 MaxHealth = 5.0
-Might = 5.0
-Area = 5.0
-Magnet = 5.0
-Growth = 5.0
+MovementSpeed = 0.0
+Might = 0.0
+Area = 0.0
+Magnet = 0.0
+Growth = 0.0
 metadata/_custom_type_script = "uid://dotee2ts8musy"
 
 [resource]

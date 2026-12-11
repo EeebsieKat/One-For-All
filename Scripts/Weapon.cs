@@ -11,6 +11,11 @@ public partial class Weapon : Item
 	[Export] public float Cooldown;
 	[Export] public float Speed;
 
+	// Attack-speed upgrades subtract from Cooldown; never let it reach 0 or below,
+	// otherwise HasCooldown() in Slot.cs fails and the weapon permanently stops firing.
+	// 0.05s matches the timer floor already used in Slot.cs (Mathf.Max(0.05f, ...)).
+	public const float MinCooldown = 0.05f;
+
 	[Export] public PackedScene ProjectileNode { get; set; }
 
 	[Export] public Array<Upgrade> Upgrades = new();
@@ -47,7 +52,11 @@ public partial class Weapon : Item
 
 	public override bool MaxLevelReached()
 	{
-		return base.MaxLevelReached();
+		// MaxLevel alone is not enough: Upgrades may run out before MaxLevel is
+		// reached (e.g. 5 entries with MaxLevel = 10, or MaxLevel = 0 = unlimited).
+		// Without this check the chest/level-up UI keeps offering phantom upgrades
+		// that silently do nothing when accepted.
+		return base.MaxLevelReached() || Level - 1 >= Upgrades.Count;
 	}
 
 	public virtual void UpgradeItem(Upgrade chosenUpgrade)
@@ -56,7 +65,7 @@ public partial class Weapon : Item
 			return;
 
 		Damage += chosenUpgrade.Damage;
-		Cooldown += chosenUpgrade.Cooldown;
+		Cooldown = Mathf.Max(MinCooldown, Cooldown + chosenUpgrade.Cooldown);
 
 		Level += 1;
 		LevelChanged?.Invoke();

@@ -86,7 +86,7 @@ public partial class SingleShot : Weapon
 			return;
 
 		Damage += chosenUpgrade.Damage;
-		Cooldown += chosenUpgrade.Cooldown;
+		Cooldown = Mathf.Max(MinCooldown, Cooldown + chosenUpgrade.Cooldown);
 
 		if (chosenUpgrade is ProjectileUpgrade projUpgrade)
 		{

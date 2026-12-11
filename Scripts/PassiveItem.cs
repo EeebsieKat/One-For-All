@@ -10,7 +10,10 @@ public partial class PassiveItem : Item
 
 	public override bool MaxLevelReached()
 	{
-		return base.MaxLevelReached() || Upgrades.Count == 0;
+		// Upgrades entries are indexed by Level - 1, so the item can only gain
+		// Upgrades.Count real levels. Past that, UpgradeItem() silently no-ops
+		// while the UI keeps offering the item - treat it as maxed instead.
+		return base.MaxLevelReached() || Level - 1 >= Upgrades.Count;
 	}
 
 	public override bool IsUpgradable()

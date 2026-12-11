@@ -46,6 +46,8 @@ public partial class Player : CharacterBody3D
     private Node3D _weaponHolder;
     private readonly System.Collections.Generic.List<Node3D> _weaponInstances = new();
     private readonly System.Collections.Generic.List<Node3D> _weaponTargets = new();
+    private readonly System.Collections.Generic.List<Weapon> _instanceWeapons = new();
+    private bool _rebuildingWeaponModels = false;
 
     private Weapon _equippedWeapon;
     [Export]
@@ -337,43 +339,109 @@ public partial class Player : CharacterBody3D
         }
     }
 
+    /// <summary>
+    /// Re-scan all weapon slots and rebuild the rendered weapon models.
+    /// Call this whenever a slot gains/loses/evolves a weapon so the player
+    /// always renders one model instance per current weapon.
+    /// </summary>
+    public void RefreshWeaponModels()
+    {
+        UpdateWeaponModel();
+    }
+
+    /// <summary>
+    /// The aim target assigned to a specific weapon's rendered instance.
+    /// Falls back to the shared NearestEnemy when the weapon has no dedicated
+    /// instance target (e.g. not yet rendered, or more weapons than enemies).
+    /// Returns null when no valid target is inside the player's area radius -
+    /// weapons must NOT fire at enemies outside the area.
+    /// </summary>
+    public Node3D GetWeaponTarget(Weapon weapon)
+    {
+        if (weapon == null)
+            return null;
+
+        Node3D candidate = null;
+
+        int index = _instanceWeapons.IndexOf(weapon);
+        if (index >= 0 && index < _weaponTargets.Count)
+            candidate = _weaponTargets[index];
+
+        if (!IsWithinWeaponRange(candidate))
+            candidate = NearestEnemy; // fallback: shared nearest, if in range
+
+        return IsWithinWeaponRange(candidate) ? candidate : null;
+    }
+
+    /// <summary>True when the target exists and is inside the player's area radius.</summary>
+    private bool IsWithinWeaponRange(Node3D target)
+    {
+        if (target == null || !GodotObject.IsInstanceValid(target))
+            return false;
+
+        Vector3 offset = target.GlobalPosition - GlobalPosition;
+        float distSq = offset.X * offset.X + offset.Z * offset.Z;
+        float radius = GetEffectiveAreaRadius();
+        return distSq <= radius * radius;
+    }
+
     private void UpdateWeaponModel()
     {
-        foreach (var inst in _weaponInstances)
+        // Guard against recursion: the EquippedWeapon setter calls this method,
+        // and re-scanning slots below touches EquippedWeapon again indirectly
+        // via Slot's Item setter.
+        if (_rebuildingWeaponModels)
+            return;
+        _rebuildingWeaponModels = true;
+        try
         {
-            if (inst != null)
-                inst.QueueFree();
-        }
-        _weaponInstances.Clear();
-        _weaponTargets.Clear();
+            // Re-scan slots so the model list always matches the CURRENT weapons,
+            // including mid-game pickups and evolutions (not just the _Ready snapshot).
+            FindAndEquipFirstWeapon(this);
 
-        // Build one instance per equipped weapon
-        if (_weaponHolder != null && _allWeapons.Count > 0)
-        {
-            foreach (var weapon in _allWeapons)
+            foreach (var inst in _weaponInstances)
             {
-                if (weapon?.Model == null)
-                    continue;
-                var inst = weapon.Model.Instantiate<Node3D>();
+                if (inst != null)
+                    inst.QueueFree();
+            }
+            _weaponInstances.Clear();
+            _weaponTargets.Clear();
+            _instanceWeapons.Clear();
+
+            // Build one instance per equipped weapon, each with its own aim target
+            if (_weaponHolder != null && _allWeapons.Count > 0)
+            {
+                foreach (var weapon in _allWeapons)
+                {
+                    if (weapon?.Model == null)
+                        continue;
+                    var inst = weapon.Model.Instantiate<Node3D>();
+                    if (inst != null)
+                    {
+                        _weaponHolder.AddChild(inst);
+                        _weaponInstances.Add(inst);
+                        _instanceWeapons.Add(weapon);
+                        _weaponTargets.Add(null);
+                    }
+                }
+            }
+
+            // Backwards compat: if EquippedWeapon was set directly (not via slot scan), still render it
+            if (_weaponInstances.Count == 0 && _equippedWeapon?.Model != null && _weaponHolder != null)
+            {
+                var inst = _equippedWeapon.Model.Instantiate<Node3D>();
                 if (inst != null)
                 {
                     _weaponHolder.AddChild(inst);
                     _weaponInstances.Add(inst);
+                    _instanceWeapons.Add(_equippedWeapon);
                     _weaponTargets.Add(null);
                 }
             }
         }
-
-        // Backwards compat: if EquippedWeapon was set directly (not via slot scan), still render it
-        if (_weaponInstances.Count == 0 && _equippedWeapon?.Model != null && _weaponHolder != null)
+        finally
         {
-            var inst = _equippedWeapon.Model.Instantiate<Node3D>();
-            if (inst != null)
-            {
-                _weaponHolder.AddChild(inst);
-                _weaponInstances.Add(inst);
-                _weaponTargets.Add(null);
-            }
+            _rebuildingWeaponModels = false;
         }
     }
 
@@ -640,6 +708,11 @@ public partial class Player : CharacterBody3D
 
         Vector3 origin = GlobalPosition;
 
+        // Only enemies INSIDE the player's area radius are valid weapon targets.
+        // Weapons must not fire (or aim) at anything outside the area ring.
+        float radiusSq = GetEffectiveAreaRadius();
+        radiusSq *= radiusSq;
+
         // Partial selection of the k nearest, worst-first ordering, no sort, no alloc
         _sortedEnemies.Clear();
         float worstDist = float.MaxValue;
@@ -651,6 +724,9 @@ public partial class Player : CharacterBody3D
 
             Vector3 offset = n3.GlobalPosition - origin;
             float distSq = offset.X * offset.X + offset.Z * offset.Z;
+
+            if (distSq > radiusSq)
+                continue; // outside the player's area: not a valid target
 
             if (_sortedEnemies.Count < k)
             {
@@ -683,10 +759,26 @@ public partial class Player : CharacterBody3D
         }
 
         // Assign: nearest -> slot 1, 2nd nearest -> slot 2, etc.
-        // List is worst-first, so read from the end
-        for (int i = 0; i < Mathf.Min(k, needed); i++)
+        // List is worst-first, so read from the end. NOTE: bounded by
+        // _sortedEnemies.Count, NOT nodeCount/k - after the area-radius
+        // filter, _sortedEnemies may hold fewer entries than k (fewer
+        // enemies inside the ring than weapons), and reading past its end
+        // throws ArgumentOutOfRangeException.
+        int assignable = Mathf.Min(_sortedEnemies.Count, needed);
+        for (int i = 0; i < assignable; i++)
         {
             _weaponTargets[i] = _sortedEnemies[_sortedEnemies.Count - 1 - i];
+        }
+
+        // More weapons than enemies: leftovers aim at the shared nearest enemy
+        // so every rendered weapon still points (and fires) at something valid.
+        if (NearestEnemy != null && GodotObject.IsInstanceValid(NearestEnemy))
+        {
+            for (int i = 0; i < _weaponTargets.Count; i++)
+            {
+                if (_weaponTargets[i] == null)
+                    _weaponTargets[i] = NearestEnemy;
+            }
         }
     }
 

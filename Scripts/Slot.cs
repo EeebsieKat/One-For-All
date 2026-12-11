@@ -32,6 +32,11 @@ public partial class Slot : SlotBase
                     _cooldownTimer.Stop();
 
                 SetCooldownValue(0.0);
+
+                // A weapon was removed from this slot: rebuild the player's
+                // rendered weapon models so it no longer renders the removed one.
+                Player clearPlayer = FindPlayer(this);
+                clearPlayer?.RefreshWeaponModels();
                 return;
             }
 
@@ -262,7 +267,10 @@ public partial class Slot : SlotBase
         Player player = FindPlayer(this);
         if (player != null)
         {
-            weapon.Activate(player, player.NearestEnemy, GetTree());
+            // Fire at this weapon's own assigned target (matches where its
+            // rendered model instance is aiming); falls back to the shared
+            // nearest enemy when no dedicated target exists.
+            weapon.Activate(player, player.GetWeaponTarget(weapon), GetTree());
         }
     }
 }

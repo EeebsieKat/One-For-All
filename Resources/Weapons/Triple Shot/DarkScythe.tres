@@ -52,5 +52,5 @@ Evolution = ExtResource("1_cyrr5")
 Sound = ExtResource("4_cyrr5")
 Title = "Dark Scythe"
 Icon = ExtResource("1_edpjg")
-MaxLevel = 10
+MaxLevel = 15
 metadata/_custom_type_script = "uid://dhraimuelx1ns"

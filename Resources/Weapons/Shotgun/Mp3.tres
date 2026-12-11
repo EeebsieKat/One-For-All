@@ -54,5 +54,5 @@ Evolution = ExtResource("1_wy1ru")
 Sound = ExtResource("4_mxw3w")
 Title = "MP3"
 Icon = ExtResource("1_dh1d3")
-MaxLevel = 10
+MaxLevel = 15
 metadata/_custom_type_script = "uid://dnd85tow1oj88"

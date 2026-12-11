@@ -158,7 +158,7 @@ public partial class BombWeapon : Weapon
             return;
 
         Damage += chosenUpgrade.Damage;
-        Cooldown += chosenUpgrade.Cooldown;
+        Cooldown = Mathf.Max(MinCooldown, Cooldown + chosenUpgrade.Cooldown);
 
         if (chosenUpgrade is BombUpgrade bombUpgrade)
         {
