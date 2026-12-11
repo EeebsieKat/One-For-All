@@ -609,8 +609,7 @@ public partial class GameScene : Node3D
         if (weapon.Evolution != null)
         {
             string evoName = GetItemName(weapon.Evolution);
-            string neededName = weapon.ItemNeeded != null ? GetItemName(weapon.ItemNeeded) : "None";
-            text += $"\n      evolves into: {evoName}\n      needs: {neededName}";
+            text += $"\n      evolves into: {evoName}";
         }
         else
         {

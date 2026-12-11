@@ -15,7 +15,6 @@ public partial class Weapon : Item
 
 	[Export] public Array<Upgrade> Upgrades = new();
 
-	[Export] public PassiveItem ItemNeeded;
 	[Export] public Weapon Evolution;
 
 	[Export] public AudioStream Sound { get; set; }

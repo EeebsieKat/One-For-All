@@ -137,21 +137,8 @@ public partial class Options : HBoxContainer
 		return new Godot.Collections.Array<Item>(GetAvailableUpgrades());
 	}
 
-	private bool HasRequiredPassive(Weapon weapon, List<Item> passivesAvailable)
-	{
-		if (weapon.ItemNeeded == null)
-			return false;
-
-		if (passivesAvailable.Contains(weapon.ItemNeeded))
-			return true;
-
-		// Fallback in case the resource was duplicated in the editor/Inspector
-		return passivesAvailable.OfType<PassiveItem>()
-			.Any(p => !string.IsNullOrEmpty(weapon.ItemNeeded.Title) && p.Title == weapon.ItemNeeded.Title);
-	}
-
 	// Collect candidate upgrade or evolution options for a single Item
-	private void CollectOptionsForItem(Item item, List<Item> passivesAvailable, List<UpgradeOption> pool)
+	private void CollectOptionsForItem(Item item, List<UpgradeOption> pool)
 	{
 		if (item == null)
 			return;
@@ -162,14 +149,14 @@ public partial class Options : HBoxContainer
 
 			if (weapon.MaxLevelReached())
 			{
-				if (weapon.Evolution != null && HasRequiredPassive(weapon, passivesAvailable))
+				if (weapon.Evolution != null)
 				{
 					pool.Add(new UpgradeOption(OptionKind.WeaponEvolution, weapon));
 					GD.Print($"[Options] -> Added Evolution option for '{weapon.Title}' -> '{weapon.Evolution.Title}'.");
 				}
 				else
 				{
-					GD.Print($"[Options] -> Weapon '{weapon.Title}' at max level but cannot evolve (Evolution null or missing passive '{weapon.ItemNeeded?.Title}').");
+					GD.Print($"[Options] -> Weapon '{weapon.Title}' at max level but has no Evolution set.");
 				}
 				return;
 			}
@@ -292,12 +279,12 @@ public partial class Options : HBoxContainer
 
 		foreach (Item weaponItem in weaponsAvailable)
 		{
-			CollectOptionsForItem(weaponItem, passivesAvailable, upgradePool);
+			CollectOptionsForItem(weaponItem, upgradePool);
 		}
 
 		foreach (Item passiveItem in passivesAvailable)
 		{
-			CollectOptionsForItem(passiveItem, passivesAvailable, upgradePool);
+			CollectOptionsForItem(passiveItem, upgradePool);
 		}
 
 		GD.Print($"[Options] Total raw options in pool: {upgradePool.Count}");
